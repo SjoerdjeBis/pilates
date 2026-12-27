@@ -89,19 +89,33 @@ dialog{border:0;margin:0;padding:0;width:100vw;height:100dvh;max-width:none;max-
 .end{height:100%;display:grid;place-content:center;justify-items:center;text-align:center;gap:18px;padding:24px;background:var(--rest);color:#123a2f}
 .end h2{font-size:clamp(36px,8vw,92px);font-stretch:125%}
 .end p{max-width:42ch;font-size:19px}.end .acts{justify-content:center}.end .main{background:#123a2f;color:#fff}
-@media(max-width:600px){.info{gap:8px 14px;padding-block:16px}.info .txt{grid-column:1/-1}.ctl .main,.ctl .sec{padding-inline:16px;font-size:16px}.ctl .left{width:100%;margin:0;order:-1;font-size:15px}.hero{height:640px}}
+.acts a,.back{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-decoration:none}
+.all{padding-block:28px 64px}
+.back{text-decoration:underline;text-underline-offset:4px}
+.all h1{font-size:clamp(34px,6vw,68px);font-stretch:120%;margin:10px 0 24px}
+.filt{display:flex;flex-wrap:wrap;gap:18px 48px;margin-bottom:16px}
+.all h2{font-size:clamp(25px,3.2vw,36px);font-stretch:110%;margin:32px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:36px 24px}
+.card{display:flex;flex-direction:column}
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;border-radius:14px;overflow:hidden;margin-bottom:12px}
+.minis div{aspect-ratio:1;background:var(--wall)}
+.card h3{font-size:22px;line-height:1.2}
+.card .how{margin-bottom:14px}.card .acts{margin-top:auto}
+.card .main{font-size:16px;padding:8px 24px}
+@media(max-width:600px){.info{gap:8px 14px;padding-block:16px}.info .txt{grid-column:1/-1}.ctl .main,.ctl .sec{padding-inline:16px;font-size:16px}.ctl .left{width:100%;margin:0;order:-1;font-size:15px}.hero{height:690px}}
 @media(max-height:560px) and (min-width:601px){.info{padding-block:10px}.clock{font-size:90px}.info h2{font-size:26px}.info .txt{min-height:0;font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
+<div id="home">
 <section class="hero">
   <div class="scene" id="heroScene"></div>
   <div class="in">
     <h1>Tien minuten pilates</h1>
     <p>Acht oefeningen voor je hele lijf. Steeds 50 seconden oefenen, dan 10 seconden om van houding te wisselen.</p>
-    <div class="acts"><button class="main" id="start">Start deze set</button><button class="sec" id="other">Andere set</button></div>
+    <div class="acts"><button class="main" id="start">Start deze set</button><button class="sec" id="other">Andere set</button><a class="sec" href="#sets">Alle sets</a></div>
   </div>
   <p class="now" id="heroName"></p>
 </section>
@@ -115,6 +129,19 @@ dialog{border:0;margin:0;padding:0;width:100vw;height:100dvh;max-width:none;max-
 <section class="tip"><div class="in">
   <div><h2>Zo leg je de buis goed</h2><p>Leg de buis dwars onder je heiligbeen: het platte bot onderaan je rug, net onder de holte. Dus niet midden in de holte van je onderrug.</p><p>Komt je rug hol te staan bij een buikoefening? Houd je benen dan hoger of buig je knieën.</p></div>
   <div class="pic" id="tipPic"></div></div></section>
+</div>
+<section class="in all" id="all" hidden>
+  <a class="back" href="#">Terug naar je set</a>
+  <h1 id="allTitle" tabindex="-1">Alle sets</h1>
+  <div class="filt">
+    <fieldset><legend>Nadruk</legend><div class="opts" id="filtTheme"></div></fieldset>
+    <fieldset><legend>Laat alleen zien</legend><div class="opts">
+      <label><input type="checkbox" id="noWall"><span>Zonder muur</span></label>
+      <label><input type="checkbox" id="noRoll"><span>Zonder buis</span></label></div></fieldset>
+  </div>
+  <p class="meta" id="count" aria-live="polite"></p>
+  <div id="groups"></div>
+</section>
 </main>
 <footer><div class="in"><p>Adem door en beweeg rustig. Stop bij pijn. Ben je zwanger of heb je een blessure of rugklachten, overleg dan eerst met je huisarts of fysiotherapeut.</p></div></footer>
 
@@ -129,7 +156,7 @@ dialog{border:0;margin:0;padding:0;width:100vw;height:100dvh;max-width:none;max-
       <div class="ctl"><button class="main" id="pause">Pauzeer</button><button class="sec" id="prev">Vorige</button><button class="sec" id="next">Volgende</button><button class="sec" id="voice" aria-pressed="true">Stem aan</button><span class="left" id="left"></span></div>
     </div>
   </div>
-  <div class="end" id="end" hidden><h2>Goed gedaan!</h2><p id="endTxt"></p><div class="acts"><button class="main" id="again">Maak een nieuwe set</button><button class="sec" id="close">Sluiten</button></div></div>
+  <div class="end" id="end" hidden><h2>Goed gedaan!</h2><p id="endTxt"></p><div class="acts"><button class="main" id="again">Maak een nieuwe set</button><button class="sec" id="toAll">Kies uit alle sets</button><button class="sec" id="close">Sluiten</button></div></div>
 </dialog>
 
 <script>
@@ -356,8 +383,8 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)');
 function poseAt(e,t){const s=(e.s||2),n=e.f.length,x=t/s,i=Math.floor(x)%n;let k=Math.min(1,(x%1)/(s<1?1:.82));k=calm.matches?0:k*k*(3-2*k);
   return tween(e.f[i],e.f[(i+1)%n],k)}
 /* top = deel van het vak dat vrij blijft voor tekst */
-function scene(el,e,{top=0,base=.16,mirror=false,at=.5}={}){
-  const w=el.clientWidth||400,h=el.clientHeight||300,asp=w/h,[x0,x1,y1]=e.box,bw=(x1-x0+44)/(at==.5?1:.52),bh=y1+22;
+function scene(el,e,{top=0,base=.16,mirror=false,at=.5,size}={}){
+  const[w,h]=size||[el.clientWidth||400,el.clientHeight||300],asp=w/h,[x0,x1,y1]=e.box,bw=(x1-x0+44)/(at==.5?1:.52),bh=y1+22;
   const H=Math.max(bw/asp,bh/(1-base-top)),W=H*asp,mid=(x0+x1)/2,cx=mid+W*(.5-at),fl=H*base;
   const left=e.wall<0;let s=`<svg viewBox="${cx-W/2} ${-(H-fl)} ${W} ${H}" aria-hidden="true"><g ${mirror?`transform="translate(${2*mid} 0) scale(-1 1)"`:''}>`;
   s+=`<rect x="${cx-W}" y="0" width="${W*2}" height="${H}" fill="var(--floor)"/>`;
@@ -374,7 +401,30 @@ const THEMES={mix:{n:'Van alles wat',len:[2,2],wall:[2,3],roll:[1,2]},muur:{n:'M
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('pilates.'+k));localStorage.setItem('pilates.'+k,JSON.stringify(v))}catch{return null}};
 const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
 const opt={theme:'mix',wall:true,roll:true,...store('opt')};if(!THEMES[opt.theme])opt.theme='mix';
-let set=[],recent=store('recent')||[];
+/* Vaste sets: [sleutel, naam, nadruk, oefeningen]. Sleutels niet wijzigen: daarop telt "keer gedaan". */
+const SETS=[
+['mix-1','Muurengel en balrol','mix','muurknie muurzitstrek muurengel balans hielkick teentik buiscirkel balrol'],
+['mix-2','Zijplank en superman','mix','afrollen muurplank superman zijplank oprollen brug dips buisheup'],
+['mix-3','Staande crunch en zeemeermin','mix','squat staandecrunch heupbuiging pijl binnenbeen buisborst buistik zeemeermin'],
+['mix-4','Plank, hond en brug','mix','bergklim knieleun knieduw knieheuprek beer plankhond eenbeenbrug kind'],
+['muur-1','Diepe hurk en halve hond','muur','muurpush muurhurk halvehond kuitenkel onderarmplank muurmars beenstrek naald'],
+['muur-2','Plank en brug aan de muur','muur','muurengel beenachter uitvalstap muurtik muurplank muurbrug vzit katkoe'],
+['muur-3','Marcheren en crunchen','muur','uitval muurknie afrollen heupbuiging muurmars muurcrunch beencirkel vooruit'],
+['muur-4','Armen en flanken aan de muur','muur','afrollen kuiten muurtik muurhurk muurpush zijplank schaar zeemeermin'],
+['buis-1','Fietsen op de buis','buis','uitvalstap pijl kever hamstring buiscrunch buisbrug buisfiets buisborst'],
+['buis-2','Plank en schaar op de buis','buis','muurzit buisplank zwaan zijlift buisschaar buisbrug buiscrunch kniehug'],
+['buis-3','Honderd en lage benen','buis','balans katkoe knieleun zijbeen buishonderd buisfiets buiszak buisborst'],
+['buis-4','Heuplift en dips','buis','zwemmen schaar kniehug buislift buisbrug buishonderd dips buisheup'],
+['kracht-1','Billen en buik','kracht','squat beenachter vogelhond beenlift beenstrek fietsen buisstrek knieheuprek'],
+['kracht-2','Van opdrukken naar omgekeerde plank','kracht','muurpush hielkick superman oprollen buiscirkel omplank terugrol duif'],
+['kracht-3','Muurzit en bergbeklimmer','kracht','muurzitstrek muurtik ezeltrap vogelhond bergklim binnenbeen fietsen kind'],
+['kracht-4','Kracht op alleen je mat','kracht','squat ezeltrap knieduw vogelhond zijlift vzit omplank vooruit'],
+['lenig-1','Lange rug en open schouders','lenig','halvehond kuitenkel muurengel zwaan beenlift honderd buisheup balrol'],
+['lenig-2','Duif en zeemeermin','lenig','muurzit afrollen duif hielplafond buiscrunch vooruit zeemeermin balrol'],
+['lenig-3','Kat, koe en zwaan','lenig','uitval muurengel katkoe beer kind zijbeen oprollen zwaan'],
+['lenig-4','Rekken op alleen je mat','lenig','staandecrunch kind onderarmplank knieheuprek zwaan hamstring terugrol vooruit'],
+].map(([key,n,t,ids])=>{const ex=ids.split(' ').map(i=>byId[i]);return{key,n,t,ex,wall:ex.some(e=>e.wall!=null),roll:ex.some(e=>e.roll)}});
+let key='',set=[],recent=store('recent')||[];
 const pool=u=>LIB.filter(e=>!!e.uni==u&&(opt.wall||e.wall==null)&&(opt.roll||!e.roll));
 const off=(n,[a,b])=>n<a?a-n:n>b?n-b:0;
 function cost(s){const t=THEMES[opt.theme],cnt={};let c=0;s.forEach(e=>cnt[e.d]=(cnt[e.d]||0)+1);
@@ -391,11 +441,11 @@ function make(){recent=set.length?set.map(e=>e.id):recent;const take=(p,n)=>{p=[
   for(let r=0;r<4;r++){let s=order([...take(pu,2),...take(pb,6)]),c=cost(s);
     for(let i=0;i<900;i++){const n=[...s],k=rnd(8),p=(n[k].uni?pu:pb).filter(e=>!n.includes(e));if(i%4&&p.length)n[k]=p[rnd(p.length)];const o=order(n),d=cost(o);if(d<=c){s=o;c=d}}
     if(c<bc){bc=c;best=s}}
-  set=best;save()}
+  set=best;key='';save()}
 function swap(i){const p=pool(!!set[i].uni).filter(e=>!set.includes(e)).map(e=>{const s=[...set];s[i]=e;return[cost(s)+Math.abs(e.pos-set[i].pos)*2+Math.random()*6,e]}).sort((a,b)=>a[0]-b[0]);
-  if(p.length)set[i]=p[0][1];save()}
+  if(p.length){set[i]=p[0][1];key=''}save()}
 const today=()=>new Date().toDateString();
-function save(){store('set',{day:today(),ids:set.map(e=>e.id)});store('recent',recent);store('opt',opt)}
+function save(){store('set',{day:today(),ids:set.map(e=>e.id),key});store('recent',recent);store('opt',opt)}
 
 /* ---------- Overzicht ---------- */
 const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -404,7 +454,7 @@ let cards=[],hero,heroI=0,heroT=0;
 function setHero(){const e=set[heroI%8];hero=scene($('heroScene'),e,innerWidth<800?{top:.5,base:.13}:{top:.27,base:.13,at:.72});$('heroName').textContent=e.n}
 function render(){
   const ds=[...new Set(set.map(e=>e.d.toLowerCase()))];
-  $('setTitle').textContent='Deze set: '+THEMES[opt.theme].n.toLowerCase();
+  $('setTitle').textContent=key?SETS.find(x=>x.key==key).n:'Deze set: '+THEMES[opt.theme].n.toLowerCase();
   $('sum').textContent=`Samen precies 10 minuten, pauzes meegerekend. Je traint ${ds.slice(0,-1).join(', ')} en ${ds.at(-1)}.`;
   $('list').innerHTML=set.map((e,i)=>`<li><div class="pic"></div><h3>${e.n}</h3><p class="meta">${kind(e)}<br>${e.uni?'50 seconden per kant':'50 seconden'}</p><p class="how">${e.st} ${e.how}</p><button class="swap" data-i="${i}" aria-label="Vervang ${e.n}">Vervang oefening</button></li>`).join('');
   drawCards();heroI=0;heroT=0;setHero()}
@@ -419,9 +469,29 @@ $('useRoll').onchange=e=>{opt.roll=e.target.checked;if(!opt.roll&&opt.theme=='bu
 $('other').onclick=renew;
 $('list').onclick=e=>{const b=e.target.closest('.swap');if(!b)return;const i=+b.dataset.i;swap(i);render();document.querySelector(`.swap[data-i="${i}"]`).focus({preventScroll:true})};
 const old=store('set');
-if(old?.day==today()&&old.ids?.length==8&&old.ids.every(i=>byId[i]))set=old.ids.map(i=>byId[i]);else{if(old?.ids)recent=old.ids;make()}
+if(old?.day==today()&&old.ids?.length==8&&old.ids.every(i=>byId[i])){set=old.ids.map(i=>byId[i]);key=SETS.some(x=>x.key==old.key)?old.key:''}else{if(old?.ids)recent=old.ids;make()}
 syncOpt();render();
 let tip=scene($('tipPic'),byId.buiszak);
+
+/* ---------- Alle sets ---------- */
+const parts=ex=>{const d=[...new Set(ex.map(e=>e.d.toLowerCase()))];return d.slice(0,-1).join(', ')+' en '+d.at(-1)};
+$('filtTheme').innerHTML=[['','Alles'],...Object.entries(THEMES).map(([k,t])=>[k,t.n])].map(([k,n])=>`<label><input type="radio" name="ftheme" id="f-${k||'alles'}" value="${k}"${k?'':' checked'}><span>${n}</span></label>`).join('');
+function renderAll(){
+  const th=document.querySelector('[name=ftheme]:checked').value,done=store('done')||{};
+  const l=SETS.filter(x=>(!th||x.t==th)&&!($('noWall').checked&&x.wall)&&!($('noRoll').checked&&x.roll));
+  $('count').textContent=l.length?`${l.length} ${l.length==1?'set':'sets'} van 10 minuten`:'Geen sets met deze keuzes. Zet een filter uit om meer sets te zien.';
+  $('groups').innerHTML=Object.entries(THEMES).map(([k,t])=>{const g=l.filter(x=>x.t==k);return g.length?`<h2>${t.n}</h2><div class="grid">${g.map(x=>{
+    const need=[x.wall&&'muur',x.roll&&'buis'].filter(Boolean).join(' en '),c=done[x.key];
+    return `<article class="card"><div class="minis" aria-hidden="true">${x.ex.map(e=>`<div data-e="${e.id}"></div>`).join('')}</div><h3>${x.n}</h3><p class="meta">${need?'Nodig: '+need:'Alleen een mat nodig'}${c?`. ${c} keer gedaan`:''}<br>Traint ${parts(x.ex)}</p><p class="how">${x.ex.map(e=>e.n).join(', ')}</p><div class="acts"><button class="main" data-go="${x.key}" aria-label="Start ${x.n}">Start</button><button class="sec" data-see="${x.key}" aria-label="Bekijk ${x.n}">Bekijk oefeningen</button></div></article>`}).join('')}</div>`:''}).join('');
+  document.querySelectorAll('.minis div').forEach(d=>{const e=byId[d.dataset.e];scene(d,e,{size:[100,100]})((e.s||2)*.999)})}
+const allOpen=()=>location.hash=='#sets';
+function show(a){$('home').hidden=a;$('all').hidden=!a;if(a)renderAll();else{setHero();drawCards();tip=scene($('tipPic'),byId.buiszak)}scrollTo(0,0)}
+const route=()=>{if($('all').hidden==allOpen())show(allOpen())};
+addEventListener('hashchange',route);
+$('all').querySelector('.filt').onchange=renderAll;
+function pick(k){const x=SETS.find(x=>x.key==k);set=[...x.ex];key=k;opt.theme=x.t;if(x.wall)opt.wall=true;if(x.roll)opt.roll=true;syncOpt();save();render();show(false);location.hash=''}
+$('groups').onclick=e=>{const b=e.target.closest('button');if(!b)return;const go=b.dataset.go;pick(go||b.dataset.see);if(go)$('start').click();else{document.querySelector('.set').scrollIntoView();$('setTitle').focus({preventScroll:true})}};
+route();
 
 /* ---------- Geluid ---------- */
 let ac,voice=store('voice')??true,wake;
@@ -454,11 +524,12 @@ function tick(){if(!$('dlg').open||!$('end').hidden)return;const n=performance.n
 setInterval(tick,100);
 function setRun(v){run=v;last=performance.now();$('pause').textContent=v?'Pauzeer':'Ga verder';if(!v)try{speechSynthesis.cancel()}catch{};lock(v)}
 function jump(d){if(d<0&&el>REST+3)el=0;else{if(d>0&&bi==blocks.length-1)return finish();bi=Math.max(0,bi+d);el=0}shown='';last=performance.now();tick()}
-function finish(){run=false;lock(false);$('dlg').classList.remove('rest');$('play').hidden=true;$('end').hidden=false;
+function finish(){run=false;if(key&&(bi>=blocks.length||el>REST)){const d=store('done')||{};d[key]=(d[key]||0)+1;store('done',d)}lock(false);$('dlg').classList.remove('rest');$('play').hidden=true;$('end').hidden=false;
   $('endTxt').textContent=`Je set zit erop. Neem nog een paar rustige ademteugen voor je opstaat.`;beep(660,.3);setTimeout(()=>beep(990,.6),250);say('Goed gedaan. Je set zit erop.');$('again').focus()}
 $('dlg').addEventListener('close',()=>{setRun(false);$('start').focus({preventScroll:true})});
 $('start').onclick=()=>{open();setRun(true)};$('stop').onclick=$('close').onclick=()=>$('dlg').close();
 $('again').onclick=()=>{$('dlg').close();renew();scrollTo(0,0)};
+$('toAll').onclick=()=>{$('dlg').close();location.hash='sets'};
 $('pause').onclick=()=>setRun(!run);$('next').onclick=()=>jump(1);$('prev').onclick=()=>jump(-1);
 const showVoice=()=>{$('voice').textContent=voice?'Stem aan':'Stem uit';$('voice').setAttribute('aria-pressed',voice)};showVoice();
 $('voice').onclick=()=>{voice=!voice;store('voice',voice);if(!voice)try{speechSynthesis.cancel()}catch{};showVoice()};
@@ -466,11 +537,11 @@ $('dlg').addEventListener('keydown',e=>{if(!$('end').hidden)return;if(e.key==' '
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run)lock(true)});
 
 /* ---------- Animatie ---------- */
-let ro;addEventListener('resize',()=>{clearTimeout(ro);ro=setTimeout(()=>{setHero();drawCards();tip=scene($('tipPic'),byId.buiszak);if($('dlg').open&&$('end').hidden)stage()},120)});
+let ro;addEventListener('resize',()=>{clearTimeout(ro);ro=setTimeout(()=>{if($('home').hidden)return;setHero();drawCards();tip=scene($('tipPic'),byId.buiszak);if($('dlg').open&&$('end').hidden)stage()},120)});
 let f0=performance.now();
 function frame(n){const dt=Math.max(0,Math.min(.1,(n-f0)/1000));f0=n;
   if($('dlg').open){if($('end').hidden&&pdraw){pdraw(Math.max(0,el<REST?0:el-REST))}}
-  else{heroT+=dt;const e=set[heroI%8],cyc=(e.s||2)*e.f.length;if(heroT>Math.max(cyc,Math.ceil(6/cyc)*cyc)){heroI++;heroT=0;setHero()}
+  else if(!$('home').hidden){heroT+=dt;const e=set[heroI%8],cyc=(e.s||2)*e.f.length;if(heroT>Math.max(cyc,Math.ceil(6/cyc)*cyc)){heroI++;heroT=0;setHero()}
     if(scrollY<innerHeight)hero(heroT);cards.forEach(c=>c.on&&c.draw(n/1000));if(scrollY>400)tip(n/1000)}
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
