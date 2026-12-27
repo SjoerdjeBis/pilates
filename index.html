@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tien minuten pilates</title>
+<meta name="description" content="Steeds een nieuwe, gevarieerde pilates-set van precies tien minuten, met timer en voorbeelden.">
+<meta name="theme-color" content="#f8cdd4">
+<meta name="apple-mobile-web-app-title" content="Pilates">
+<link rel="icon" href="icoon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icoon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;700&family=Anybody:wdth,wght@50..150,500..800&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --wall:light-dark(#f8cdd4,#1d4a3d);--floor:light-dark(#eda5b2,#12352b);--page:light-dark(#fff,#0c251e);
+ --ink:light-dark(#123a2f,#fdeaed);--soft:light-dark(#3f6156,#bcd3ca);--solid:light-dark(#edeef0,#07180f);
+ --leg:light-dark(#123a2f,#f3a6b4);--legfar:light-dark(#557a6d,#a86c78);--top:light-dark(#fff,#fff);
+ --skin:#c07c58;--skinfar:#955b3f;--hair:light-dark(#4a2618,#2a1610);--mat:light-dark(#4f9a78,#4f9a78);
+ --roll:#e2482d;--line:light-dark(#123a2f2e,#fdeaed33);--rest:#ffc83d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.5 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol{margin:0;padding:0}
+h1,h2,h3,.clock{font-family:Anybody,"Arial Black",sans-serif;font-weight:750;line-height:1.05;text-wrap:balance}
+svg{display:block;width:100%;height:100%}
+button{font:inherit;font-weight:700;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--roll);outline-offset:3px}
+[hidden]{display:none!important}
+.in{width:100%;max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+.main{background:var(--ink);color:var(--page);border-radius:99px;padding:12px 28px;font-size:18px}
+.sec{border:2px solid currentColor;border-radius:99px;padding:8px 22px}
+.main,.sec{transition:transform .15s}.main:active,.sec:active{transform:scale(.97)}
+
+.hero{position:relative;background:var(--wall);height:clamp(560px,82svh,760px);overflow:hidden}
+.hero .scene{position:absolute;inset:0}
+.hero .in{position:relative;padding-top:clamp(28px,5vw,56px)}
+.hero h1{font-size:clamp(38px,7.4vw,92px);font-stretch:125%;animation:rek 1.1s cubic-bezier(.2,.8,.2,1)}
+@keyframes rek{from{font-stretch:50%}}
+.hero p{max-width:44ch;margin:14px 0 20px;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.now{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-weight:700;margin:0!important;max-width:none!important;font-size:16px!important}
+@media(min-width:800px){.now{left:44%}}
+
+.pick{padding-block:28px;display:flex;flex-wrap:wrap;gap:18px 48px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--line);font-weight:500}
+.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--page)}
+.opts input:focus-visible+span{outline:3px solid var(--roll);outline-offset:3px}
+
+.set h2,.tip h2{font-size:clamp(28px,4vw,44px);font-stretch:110%}
+.set .sum{color:var(--soft);margin:8px 0 24px;max-width:65ch}
+.set ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:32px 20px;padding-bottom:64px}
+.set li{display:flex;flex-direction:column}
+.pic{background:var(--wall);aspect-ratio:4/3;border-radius:14px;overflow:hidden;margin-bottom:12px}
+.set h3{font-size:20px;line-height:1.2}
+.meta{color:var(--soft);font-size:15px;margin:4px 0 8px}
+.how{font-size:16px;margin-bottom:8px}
+.swap{align-self:start;margin-top:auto;padding:0;text-decoration:underline;text-underline-offset:4px;font-size:16px}
+
+.tip{background:var(--roll);color:#fff}
+.tip .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:32px;align-items:center;padding-block:56px}
+.tip p{margin-top:14px;max-width:56ch;font-size:18px;font-weight:500}
+.tip .pic{margin:0;aspect-ratio:16/9;--roll:#ffc83d}
+footer{background:light-dark(#123a2f,#07180f);color:#fdeaed;padding-block:28px}
+
+dialog{border:0;margin:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--wall);color:var(--ink);overflow:hidden}
+.play{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.bar{display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,32px)}
+.blocks{flex:1;display:flex;gap:4px}
+.blocks i{flex:1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.blocks b{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.stage{position:relative}
+.stage .scene{position:absolute;inset:0}
+.info{background:var(--page);padding:20px clamp(16px,3vw,32px) 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:center}
+.info h2{font-size:clamp(25px,4.4vw,54px);font-stretch:105%}
+.fase{font-weight:700;font-size:18px}
+.info .txt{font-size:clamp(17px,1.9vw,23px);line-height:1.4;max-width:60ch;margin-top:8px;min-height:4.2em}
+.clock{font-size:clamp(84px,17vw,220px);line-height:.85;font-stretch:75%;font-variant-numeric:tabular-nums;text-align:right;min-width:1.25em}
+.ctl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl .left{margin-left:auto;font-variant-numeric:tabular-nums}
+.rest .info{background:var(--rest);color:#123a2f}
+.rest .main{background:#123a2f;color:#fff}
+.end{height:100%;display:grid;place-content:center;justify-items:center;text-align:center;gap:18px;padding:24px;background:var(--rest);color:#123a2f}
+.end h2{font-size:clamp(36px,8vw,92px);font-stretch:125%}
+.end p{max-width:42ch;font-size:19px}.end .acts{justify-content:center}.end .main{background:#123a2f;color:#fff}
+@media(max-width:600px){.info{gap:8px 14px;padding-block:16px}.info .txt{grid-column:1/-1}.ctl .main,.ctl .sec{padding-inline:16px;font-size:16px}.ctl .left{width:100%;margin:0;order:-1;font-size:15px}.hero{height:640px}}
+@media(max-height:560px) and (min-width:601px){.info{padding-block:10px}.clock{font-size:90px}.info h2{font-size:26px}.info .txt{min-height:0;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <div class="scene" id="heroScene"></div>
+  <div class="in">
+    <h1>Tien minuten pilates</h1>
+    <p>Acht oefeningen voor je hele lijf. Steeds 50 seconden oefenen, dan 10 seconden om van houding te wisselen.</p>
+    <div class="acts"><button class="main" id="start">Start deze set</button><button class="sec" id="other">Andere set</button></div>
+  </div>
+  <p class="now" id="heroName"></p>
+</section>
+<div class="in pick">
+  <fieldset><legend>Nadruk van de set</legend><div class="opts" id="themes"></div></fieldset>
+  <fieldset><legend>Wat heb je bij de hand?</legend><div class="opts">
+    <label><input type="checkbox" id="useWall" checked><span>Vrije muur</span></label>
+    <label><input type="checkbox" id="useRoll" checked><span>Buis</span></label></div></fieldset>
+</div>
+<section class="in set"><h2 id="setTitle" tabindex="-1">Deze set</h2><p class="sum" id="sum" aria-live="polite"></p><ol id="list"></ol></section>
+<section class="tip"><div class="in">
+  <div><h2>Zo leg je de buis goed</h2><p>Leg de buis dwars onder je heiligbeen: het platte bot onderaan je rug, net onder de holte. Dus niet midden in de holte van je onderrug.</p><p>Komt je rug hol te staan bij een buikoefening? Houd je benen dan hoger of buig je knieën.</p></div>
+  <div class="pic" id="tipPic"></div></div></section>
+</main>
+<footer><div class="in"><p>Adem door en beweeg rustig. Stop bij pijn. Ben je zwanger of heb je een blessure of rugklachten, overleg dan eerst met je huisarts of fysiotherapeut.</p></div></footer>
+
+<dialog id="dlg" aria-label="Set doen">
+  <div class="play" id="play">
+    <div class="bar"><div class="blocks" id="blocks" aria-hidden="true"></div><button class="sec" id="stop">Stoppen</button></div>
+    <div class="stage"><div class="scene" id="playScene"></div></div>
+    <div class="info">
+      <div><p class="fase" id="fase"></p><h2 id="name"></h2></div>
+      <div class="clock" id="clock" role="timer"></div>
+      <p class="txt" id="txt"></p>
+      <div class="ctl"><button class="main" id="pause">Pauzeer</button><button class="sec" id="prev">Vorige</button><button class="sec" id="next">Volgende</button><button class="sec" id="voice" aria-pressed="true">Stem aan</button><span class="left" id="left"></span></div>
+    </div>
+  </div>
+  <div class="end" id="end" hidden><h2>Goed gedaan!</h2><p id="endTxt"></p><div class="acts"><button class="main" id="again">Maak een nieuwe set</button><button class="sec" id="close">Sluiten</button></div></div>
+</dialog>
+
+<script>
+{
+/* ---------- Oefeningen ----------
+   Figuur kijkt naar rechts; vloer = 0, hoogte omhoog. Hoeken: 0 rechts, 90 omhoog, 180 links.
+   hip, s = [onderrug, bovenrug], h = hoofd, a/l = arm/been dichtbij, af/lf = ver weg.
+   Arm/been is A(hoek, hoek, voet) of T(x, y, voet): hand/enkel op een vast punt. */
+const A=(u,f=u,ft)=>({u,f,ft}),T=(x,y,ft)=>({x,y,ft});
+const P=(hip,s,a,l,o={})=>({hip,s:Array.isArray(s)?s:[s,s],a,l,...o});
+const floorLeg=T(44,5),behind=A(120,215),kn=T(-72,5,180);
+const LIB=[
+/* staand, muur */
+{id:'muurzit',n:'Muurzit',d:'Benen',pos:0,wall:-41,st:'Rug tegen de muur, voeten een stap naar voren.',how:'Zak tot je knieën ongeveer recht gebogen zijn en blijf zitten. Breng je armen langzaam omhoog en weer omlaag.',
+ f:[P([-30,47],90,A(-85,-80),T(14,5)),P([-30,47],90,A(85,88),T(14,5))]},
+{id:'muurpush',n:'Opdrukken tegen de muur',d:'Armen',pos:0,wall:52,st:'Handen op schouderhoogte tegen de muur, voeten een stap naar achteren.',how:'Buig je ellebogen langs je lichaam en duw jezelf terug. Houd je lijf één rechte lijn.',
+ f:[P([-17,88],78,T(45,136),T(-38,5)),P([0,82],66,T(45,136),T(-38,5))]},
+{id:'afrollen',n:'Afrollen langs de muur',d:'Rug',len:1,pos:0,wall:-40,s:3.2,st:'Rug tegen de muur, voeten een klein stapje naar voren.',how:'Laat je kin zakken en rol wervel voor wervel van de muur af. Rol net zo langzaam weer omhoog.',
+ f:[P([-30,89.5],90,A(-88),T(-18,5)),P([-30,89],[62,-15],A(-88),T(-18,5),{h:-65})]},
+{id:'kuiten',n:'Kniebuiging met kuithef',d:'Benen',pos:0,wall:52,st:'Vingertoppen tegen de muur, voeten op heupbreedte.',how:'Zak in een kleine kniebuiging, strek je benen en kom door op je tenen. Zak beheerst terug.',
+ f:[P([-20,62],[72,80],T(45,120),T(-2,5)),P([-6,98],89,T(45,130),T(-2,15,-50))]},
+{id:'beenachter',n:'Been naar achteren heffen',d:'Billen',uni:1,pos:0,wall:52,st:'Handen tegen de muur, gewicht op je standbeen.',how:'Til je gestrekte been naar achteren zonder je rug hol te trekken. Span je bil aan en zak rustig terug.',
+ f:[P([-8,91],82,T(45,132),A(-93,-93,0),{lf:T(-4,5)}),P([-6,91],78,T(45,132),A(-133,-133,-70),{lf:T(-4,5)})]},
+{id:'uitval',n:'Heup- en kuitrek aan de muur',d:'Heupen',len:1,uni:1,pos:0,wall:58,s:3.5,st:'Handen tegen de muur, één been ver naar achteren.',how:'Buig je voorste knie en duw je achterste hiel naar de vloer. Veer niet, maar zak bij elke uitademing iets dieper.',
+ f:[P([-14,77],80,T(51,122),T(-62,5),{lf:T(16,5)}),P([-3,69],78,T(51,122),T(-62,5),{lf:T(16,5)})]},
+{id:'halvehond',n:'Halve hond aan de muur',d:'Rug',len:1,pos:0,wall:60,s:3.2,st:'Handen tegen de muur, voeten onder je heupen.',how:'Loop met je handen omlaag en duw je heupen naar achteren tot je rug lang is. Laat je borst zakken en kom rustig terug.',
+ f:[P([-40,90.5],[48,42],T(53,122),T(-44,5)),P([-54,90],[2,-3],T(53,92),T(-46,5),{h:-5})]},
+/* staand, vrij */
+{id:'squat',n:'Kniebuiging met armen vooruit',d:'Benen',pos:0,st:'Voeten op heupbreedte, armen langs je lichaam.',how:'Schuif je heupen naar achteren en zak, terwijl je armen naar voren komen. Duw je hielen in de vloer en kom omhoog.',
+ f:[P([0,91],90,A(-88,-85),T(0,5)),P([-26,50],[62,66],A(4,8),T(0,5),{h:80})]},
+{id:'balans',n:'Staande beenstrek',d:'Heupen',uni:1,pos:0,st:'Sta op één been, handen in je zij.',how:'Trek je knie op tot heuphoogte en strek je been naar voren. Blijf lang en sta stevig op je standbeen.',
+ f:[P([0,91],90,A(-125,-40),A(-5,-90,0),{lf:T(2,5)}),P([0,91],92,A(-125,-40),A(2,-2,70),{lf:T(2,5)})]},
+/* handen en knieen */
+{id:'vogelhond',n:'Vogelhond',d:'Rug',pos:1,st:'Op handen en knieën, rug vlak.',how:'Strek je ene arm naar voren en het andere been naar achteren. Wissel steeds van kant en houd je heupen stil.',
+ f:(b=>[b,{...b,af:T(80,64),l:T(-114,54,200)},b,{...b,a:T(80,64),lf:T(-114,54,200)}])(P([-30,49],8,T(27,5),kn,{af:T(27,5),lf:kn,h:0}))},
+{id:'katkoe',n:'Kat en koe',d:'Rug',len:1,pos:1,s:2.8,st:'Op handen en knieën, handen onder je schouders.',how:'Maak je rug bol en kijk naar je navel. Laat daarna je buik zakken en til je borst op.',
+ f:[P([-30,49],[45,-25],T(24,5),kn,{h:-60}),P([-30,49],[-15,32],T(24,5),kn,{h:48})]},
+{id:'beer',n:'Zwevende knieën',d:'Buik',pos:1,st:'Op handen en knieën, tenen opgezet.',how:'Til je knieën een paar centimeter van de vloer en houd dit een ademteug vast. Zak kort en til weer op.',
+ f:[P([-30,49],8,T(27,5),T(-68,12,-70),{h:0}),P([-31,59],-1,T(27,5),T(-68,12,-70),{h:-2})]},
+{id:'knieduw',n:'Opdrukken op je knieën',d:'Armen',pos:1,st:'Handen onder je schouders, knieën naar achteren.',how:'Zak met je borst naar de vloer, ellebogen schuin naar achteren. Duw jezelf op en houd je buik aangespannen.',
+ f:[P([-12.4,28],31,T(42,5),T(-80,35,150),{h:20}),P([-6.8,14],12,T(42,5),T(-80,35,150),{h:5})]},
+{id:'plankhond',n:'Van plank naar hond',d:'Armen',pos:1,s:2.6,st:'Plankhouding, handen onder je schouders.',how:'Duw je heupen omhoog en je borst naar je benen. Kom met een sterke buik terug in de plank.',
+ f:[P([-5,44],14,T(50,5),T(-84,11,-65)),P([-30,77],-38,T(50,5),T(-84,9,-40),{h:-48})]},
+{id:'kind',n:'Kindhouding met reik',d:'Rug',len:1,pos:1,s:3.4,st:'Op handen en knieën, handen iets naar voren.',how:'Zak met je billen naar je hielen en reik ver vooruit. Adem drie tellen in je rug en kom dan terug.',
+ f:[P([-12,50],8,T(56,5),T(-54,5,180),{h:0}),P([-54,21],[10,-14],T(54,5),T(-54,5,180),{h:-20})]},
+{id:'muurplank',n:'Plank met voeten tegen de muur',d:'Buik',pos:1,wall:-98,st:'Handen op de vloer, voeten laag tegen de muur.',how:'Duw je voeten stevig tegen de muur en trek om de beurt een knie naar je borst. Je heupen blijven laag.',
+ f:(b=>[b,{...b,l:T(-22,22,-60)},b,{...b,lf:T(-22,22,-60)}])(P([-7,50],8,T(50,5),T(-90,28,-90),{af:T(50,5),lf:T(-90,28,-90)}))},
+/* buik */
+{id:'zwemmen',n:'Zwemmen',d:'Rug',pos:2,s:.9,st:'Op je buik, armen en benen gestrekt.',how:'Til armen en benen iets op en beweeg ze om en om op en neer. Houd je nek lang en kijk naar de vloer.',
+ f:[P([-10,9],[6,16],A(22),A(178),{af:A(2),lf:A(163),h:8}),P([-10,9],[6,16],A(2),A(163),{af:A(22),lf:A(178),h:8})]},
+{id:'zwaan',n:'De zwaan',d:'Rug',len:1,pos:2,s:2.8,st:'Op je buik, handen naast je ribben.',how:'Maak je lang en til je borst op. Duw maar een beetje met je handen en zak langzaam terug.',
+ f:[P([-10,9],[1,1],T(36,5),A(180)),P([-10,9],[18,48],T(36,5),A(180),{h:62})]},
+{id:'pijl',n:'De pijl',d:'Rug',pos:2,st:'Op je buik, armen langs je lichaam.',how:'Til je borst en armen op en reik met je vingers naar je voeten. Houd twee tellen vast en zak.',
+ f:[P([-10,9],[1,1],A(180),A(180)),P([-10,9],[10,26],A(176,172),A(180),{h:18})]},
+{id:'beenlift',n:'Benen heffen op je buik',d:'Billen',pos:2,st:'Op je buik, voorhoofd op je handen.',how:'Span je billen aan en til je gestrekte benen op. Houd kort vast en zak zonder je onderrug te forceren.',
+ f:[P([-10,9],[1,1],A(0,2),A(180)),P([-10,9],[1,1],A(0,2),A(164,162))]},
+/* zij */
+{id:'zijplank',n:'Zijplank',d:'Taille',uni:1,pos:3,st:'Op je zij, elleboog onder je schouder.',how:'Til je heupen op tot je lijf een rechte lijn is en zak beheerst. Te zwaar? Zet je onderste knie op de vloer.',
+ f:[P([8,13],162,A(15),A(-5,-5,30),{af:T(-48,5)}),P([8,29],177,A(90),A(-15,-15,20),{af:T(-48,5),h:172})]},
+{id:'zijbeen',n:'Been heffen op je zij',d:'Billen',uni:1,pos:3,st:'Op je zij, steun op je onderarm.',how:'Til je bovenste been op met je tenen naar voren. Laat het langzaam zakken, net niet op je andere been.',
+ f:[P([5,10],[172,150],A(-10,-60),A(6,6,35),{af:T(-46,5),lf:A(-3,-3,30)}),P([5,10],[172,150],A(-10,-60),A(40,40,65),{af:T(-46,5),lf:A(-3,-3,30)})]},
+{id:'binnenbeen',n:'Binnenbeen heffen',d:'Benen',uni:1,pos:3,s:1.4,st:'Op je zij, bovenste voet voor je onderste been op de vloer.',how:'Til je onderste been gestrekt op en laat het zakken zonder de vloer te raken. Klein en beheerst.',
+ f:[P([5,10],[172,150],T(20,14),T(38,5),{af:T(-46,5),lf:A(-3,-3,30)}),P([5,10],[172,150],T(20,14),T(38,5),{af:T(-46,5),lf:A(15,15,45)})]},
+/* rug */
+{id:'brug',n:'Schouderbrug',d:'Billen',pos:4,st:'Op je rug, knieën gebogen, voeten op heupbreedte.',how:'Rol je rug wervel voor wervel op tot je heupen hoog zijn. Knijp je billen aan en rol weer af.',
+ f:[P([0,9],180,A(-2),floorLeg),P([-7,37],[208,212],A(-3),floorLeg,{h:182})]},
+{id:'muurbrug',n:'Brug met voeten tegen de muur',d:'Billen',pos:4,wall:62,st:'Op je rug, voeten tegen de muur, knieën recht gebogen.',how:'Duw je voeten in de muur en rol je heupen omhoog. Houd twee tellen vast en rol langzaam af.',
+ f:[P([4,9],180,A(-2),T(54,44,90)),P([-4,38],[208,211],A(-3),T(54,44,90),{h:182})]},
+{id:'muurmars',n:'Marcheren tegen de muur',d:'Benen',pos:4,wall:62,s:1.6,st:'Op je rug, voeten tegen de muur, heupen omhoog.',how:'Haal om de beurt een voet van de muur en trek je knie naar je toe. Je heupen blijven op dezelfde hoogte.',
+ f:(b=>[b,{...b,l:T(24,62,60)},b,{...b,lf:T(24,62,60)}])(P([-4,38],[208,211],A(-3),T(54,44,90),{lf:T(54,44,90),h:182}))},
+{id:'muurcrunch',n:'Crunch met benen omhoog',d:'Buik',pos:4,wall:44,st:'Billen bij de muur, benen gestrekt omhoog ertegen.',how:'Til je hoofd en schouders op en reik naar je tenen. Rol langzaam terug en houd je onderrug op de mat.',
+ f:[P([28,9],180,A(100),A(86,86,95)),P([28,9],[176,142],A(52,55),A(86,86,95),{h:122})]},
+{id:'honderd',n:'De honderd',d:'Buik',pos:4,s:.35,st:'Op je rug, hoofd en schouders los, benen schuin omhoog.',how:'Pomp je armen klein op en neer. Adem vijf tellen in en vijf tellen uit. Lichter: buig je knieën.',
+ f:[P([0,9],[178,148],A(-8,-4),A(42,42,25),{h:125}),P([0,9],[178,148],A(4,8),A(42,42,25),{h:125})]},
+{id:'beenstrek',n:'Dubbele beenstrek',d:'Buik',pos:4,s:1.9,st:'Op je rug, knieën boven je heupen, hoofd los.',how:'Strek armen en benen van elkaar weg en trek ze weer naar je toe. Je onderrug blijft op de mat.',
+ f:[P([0,9],[178,146],A(15,25),A(105,0,20),{h:122}),P([0,9],[178,152],A(128),A(42,42,25),{h:128})]},
+{id:'fietsen',n:'Fietsen met draai',d:'Taille',pos:4,s:1.5,st:'Op je rug, handen achter je hoofd, benen los.',how:'Draai je borst naar je opgetrokken knie en strek het andere been. Wissel rustig en trek niet aan je nek.',
+ f:[P([0,9],[178,145],A(85,200),A(112,5,20),{af:A(130,215),lf:A(28,28,15),h:122}),P([0,9],[178,145],A(130,215),A(28,28,15),{af:A(85,200),lf:A(112,5,20),h:122})]},
+{id:'kever',n:'De kever',d:'Buik',pos:4,s:1.9,st:'Op je rug, armen omhoog, knieën boven je heupen.',how:'Strek je ene arm en het andere been weg, vlak boven de vloer. Kom terug en wissel. Duw je onderrug in de mat.',
+ f:(b=>[b,{...b,l:A(14,14,40),af:A(160)},b,{...b,lf:A(14,14,40),a:A(160)}])(P([0,9],180,A(90),A(90,0,60),{af:A(90),lf:A(90,0,60)}))},
+{id:'oprollen',n:'Oprollen',d:'Buik',pos:4,s:3,st:'Op je rug, armen gestrekt boven je hoofd.',how:'Rol wervel voor wervel omhoog en reik naar je tenen. Rol net zo langzaam terug. Buig je knieën als het hapert.',
+ f:[P([-10,9],180,A(172),A(0,0,80)),P([-10,9],[172,130],A(35),A(0,0,80),{h:105}),P([-10,9],[76,28],A(-5),A(0,0,80),{h:-5}),P([-10,9],[172,130],A(35),A(0,0,80),{h:105})]},
+{id:'hamstring',n:'Achterkant been rekken',d:'Benen',len:1,uni:1,pos:4,s:3.5,st:'Op je rug, één been omhoog, handen achter je dijbeen.',how:'Strek je been zo ver als prettig is en trek het rustig naar je toe. Het andere been blijft lang op de mat.',
+ f:[P([0,9],[178,158],T(-1,35),A(97,62,60),{lf:A(0,-2,60),h:150}),P([0,9],[178,156],T(-7,36),A(103,103,20),{lf:A(0,-2,60),h:148})]},
+{id:'kniehug',n:'Knie naar je borst',d:'Heupen',len:1,uni:1,pos:4,s:3.5,st:'Op je rug, handen om één knie.',how:'Trek je knie naar je borst en maak je andere been lang. Voel de rek aan de voorkant van je heup.',
+ f:[P([0,9],180,T(-9,46),A(108,0,20),{lf:A(0,-2,60)}),P([0,9],180,T(-24,42),A(133,-12,10),{lf:A(0,-2,60)})]},
+/* rug, buis */
+{id:'buiszak',n:'Benen laten zakken op de buis',d:'Buik',roll:[0,8],pos:5,s:2.4,st:'Buis onder je heiligbeen, benen recht omhoog.',how:'Laat je benen zakken zolang je onderrug niet hol trekt. Breng ze op een uitademing terug omhoog.',
+ f:[P([0,24],[200,192],A(-6),A(90,90,60),{h:180}),P([0,24],[200,192],A(-6),A(45,45,20),{h:180})]},
+{id:'buistik',n:'Tenentik op de buis',d:'Buik',roll:[0,8],pos:5,s:1.5,st:'Buis onder je heiligbeen, knieën boven je heupen.',how:'Tik om de beurt met je tenen naar de vloer en houd je knie gebogen. Je bekken ligt stil op de buis.',
+ f:(b=>[b,{...b,l:A(20,-62,-40)},b,{...b,lf:A(20,-62,-40)}])(P([0,24],[200,192],A(-6),A(90,0,40),{lf:A(90,0,40),h:180}))},
+{id:'buisschaar',n:'Schaar op de buis',d:'Buik',roll:[0,8],pos:5,s:1.3,st:'Buis onder je heiligbeen, benen gestrekt omhoog.',how:'Laat het ene been zakken terwijl het andere naar je toe komt. Wissel vloeiend, met lange benen.',
+ f:[P([0,24],[200,192],A(-6),A(104,104,70),{lf:A(38,38,10),h:180}),P([0,24],[200,192],A(-6),A(38,38,10),{lf:A(104,104,70),h:180})]},
+{id:'buisfiets',n:'Fietsen op de buis',d:'Heupen',roll:[0,8],pos:5,s:.8,st:'Buis onder je heiligbeen, benen omhoog.',how:'Fiets met grote, langzame cirkels in de lucht. Houd je bekken zwaar en stil op de buis.',
+ f:[[A(115,15,30),A(35,35,10)],[A(95,85,60),A(60,-20,0)],[A(35,35,10),A(115,15,30)],[A(60,-20,0),A(95,85,60)]].map(([l,lf])=>P([0,24],[200,192],A(-6),l,{lf,h:180}))},
+{id:'buiscrunch',n:'Omgekeerde crunch op de buis',d:'Buik',roll:[0,8],pos:5,s:1.7,st:'Buis onder je heiligbeen, knieën boven je heupen.',how:'Trek je knieën met je onderbuik naar je borst. Laat ze langzaam terugkomen, zonder te zwaaien.',
+ f:[P([0,24],[200,192],A(-6),A(80,-10,30),{h:180}),P([0,26],[203,190],A(-6),A(134,25,50),{h:180})]},
+{id:'buisbrug',n:'Brug met voeten op de buis',d:'Billen',roll:[48,8],pos:5,st:'Op je rug, voeten op de buis.',how:'Til je heupen op en houd de buis stil onder je voeten. Zak langzaam, wervel voor wervel.',
+ f:[P([0,9],180,A(-2),T(46,21)),P([-7,38],[208,212],A(-3),T(46,21),{h:182})]},
+{id:'buisheup',n:'Heuprek op de buis',d:'Heupen',len:1,uni:1,roll:[0,8],pos:5,s:3.5,st:'Buis onder je heiligbeen, handen om één knie.',how:'Laat je andere been lang en zwaar naar de vloer zakken. Voel de rek voor je heup en adem door.',
+ f:[P([0,24],[200,192],T(-20,54),A(118,0,20),{lf:A(12,-2,50),h:180}),P([0,24],[200,192],T(-26,52),A(130,-8,10),{lf:A(-10,-12,45),h:180})]},
+{id:'buisborst',n:'Borstopener op de buis',d:'Rug',len:1,roll:[-34,8],pos:5,s:3.2,st:'Buis dwars onder je schouderbladen, handen achter je hoofd.',how:'Laat je bovenrug over de buis naar achteren zakken en kom iets op. Je billen blijven op de mat.',
+ f:[P([0,9],[152,150],behind,floorLeg,{h:148}),P([0,9],[153,196],A(165,250),floorLeg,{h:203})]},
+/* zit */
+{id:'vzit',n:'Balanszit',d:'Buik',pos:6,s:2.2,st:'Zit, leun iets naar achteren en til je voeten op.',how:'Strek je benen schuin omhoog en buig ze weer. Houd je borst open en je rug lang.',
+ f:[P([-8,10],122,A(-5,5),A(55,-5,20)),P([-8,10],128,A(5,10),A(42,42,25),{h:115})]},
+{id:'dips',n:'Triceps-dips',d:'Armen',pos:6,s:1.5,st:'Zit met je handen achter je, til je billen op.',how:'Buig je ellebogen recht naar achteren en duw jezelf weer op. Houd je billen los van de mat.',
+ f:[P([-2,24],143,T(-50,5),T(48,5),{h:115}),P([-2,15],152,T(-50,5),T(48,5),{h:118})]},
+{id:'vooruit',n:'Zittend vooruit rollen',d:'Rug',len:1,pos:6,s:3.2,st:'Zit rechtop met gestrekte benen.',how:'Rol je hoofd en rug naar voren alsof je over een bal buigt. Kom wervel voor wervel weer rechtop.',
+ f:[P([-30,10],90,A(2),A(0,0,88)),P([-30,10],[68,8],A(-8,-4),A(0,0,88),{h:-35})]},
+];
+const byId=Object.fromEntries(LIB.map(e=>[e.id,e]));
+
+/* ---------- Figuur ---------- */
+const R=Math.PI/180,go=([x,y],a,l)=>[x+l*Math.cos(a*R),y+l*Math.sin(a*R)];
+const mix=(a,b,t)=>a+(b-a)*t;
+function ik(o,t,l1,l2,b){let dx=t.x-o[0],dy=t.y-o[1],d=Math.hypot(dx,dy)||.01;const m=Math.min(d,l1+l2-.05);
+  const base=Math.atan2(dy,dx)/R,c=Math.acos(Math.max(-1,Math.min(1,(l1*l1+m*m-l2*l2)/(2*l1*m))))/R;
+  const u=base+b*c,k=go(o,u,l1),e=[o[0]+dx/d*m,o[1]+dy/d*m];return{u,f:Math.atan2(e[1]-k[1],e[0]-k[0])/R,ft:t.ft}}
+const spine=p=>{const m=go(p.hip,p.s[0],29);return[m,go(m,p.s[1],29)]};
+const LEN={a:[28,26,-1],l:[44,42,1]};
+function solve(p,k,o){const v=p[k],[l1,l2,b]=LEN[k[0]];return 'x' in v?ik(o,v,l1,l2,b):v}
+const full=p=>({af:p.a,lf:p.l,h:p.s[1],...p});
+const near=(a,b)=>b-Math.round((b-a)/360)*360;
+function tween(p,q,t){
+  const r={hip:[mix(p.hip[0],q.hip[0],t),mix(p.hip[1],q.hip[1],t)],s:[mix(p.s[0],q.s[0],t),mix(p.s[1],q.s[1],t)],h:mix(p.h,q.h,t)};
+  for(const k of['a','af','l','lf']){const v=p[k],w=q[k];
+    if('x' in v&&'x' in w)r[k]={x:mix(v.x,w.x,t),y:mix(v.y,w.y,t),ft:mix(v.ft??0,w.ft??0,t)};
+    else{const o=z=>k[0]=='a'?spine(z)[1]:z.hip,a=solve(p,k,o(p)),b=solve(q,k,o(q));
+      r[k]={u:mix(a.u,near(a.u,b.u),t),f:mix(a.f,near(a.f,b.f),t),ft:mix(a.ft??0,b.ft??0,t)}}}
+  return r}
+function joints(p){const[m,n]=spine(p),j={hip:p.hip,m,n,head:go(n,p.h,19)};
+  for(const k of['a','af','l','lf']){const o=k[0]=='a'?n:p.hip,v=solve(p,k,o),[l1,l2]=LEN[k[0]],e=go(o,v.u,l1),z=go(e,v.f,l2);
+    j[k]=[o,e,z];if(k[0]=='l')j[k].push(go(z,v.ft??0,11))}
+  return j}
+const pt=([x,y])=>x.toFixed(1)+' '+(-y).toFixed(1);
+const line=(a,w,c)=>`<path d="M${a.map(pt).join('L')}" stroke="var(--${c})" stroke-width="${w}"/>`;
+function body(j){
+  const leg=(l,c,s)=>line([l[2],l[3]],7,s)+line(l.slice(0,3),12,c);
+  const ha=Math.atan2(j.head[1]-j.n[1],j.head[0]-j.n[0])/R,bun=go(j.head,ha+45,13);
+  return `<g fill="none" stroke-linecap="round" stroke-linejoin="round">${line(j.af,8,'skinfar')}${leg(j.lf,'legfar','skinfar')}`+
+   `${line([j.n,j.head],8,'skin')}<path d="M${pt(j.hip)}Q${pt([2*j.m[0]-(j.hip[0]+j.n[0])/2,2*j.m[1]-(j.hip[1]+j.n[1])/2])} ${pt(j.n)}" stroke="var(--top)" stroke-width="16"/>`+
+   `${leg(j.l,'leg','skin')}<circle cx="${bun[0]}" cy="${-bun[1]}" r="5" fill="var(--hair)"/><circle cx="${j.head[0]}" cy="${-j.head[1]}" r="10.5" fill="var(--skin)"/><path d="M${pt(go(j.head,ha-45,10.8))}A10.8 10.8 0 0 0 ${pt(go(j.head,ha+145,10.8))}Q${pt(go(j.head,ha+60,1))} ${pt(go(j.head,ha-45,10.8))}" fill="var(--hair)"/>`+
+   `${line(j.a,8,'skin')}</g>`}
+for(const e of LIB){e.f=e.f.map(full);let b=[1e9,-1e9,0];
+  e.f.forEach((p,i)=>{for(const t of[0,.5]){const j=joints(tween(p,e.f[(i+1)%e.f.length],t));
+    for(const q of[j.head,j.hip,...j.a,...j.af,...j.l,...j.lf]){b[0]=Math.min(b[0],q[0]);b[1]=Math.max(b[1],q[0]);b[2]=Math.max(b[2],q[1])}}});
+  e.box=b}
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function poseAt(e,t){const s=(e.s||2),n=e.f.length,x=t/s,i=Math.floor(x)%n;let k=Math.min(1,(x%1)/(s<1?1:.82));k=calm.matches?0:k*k*(3-2*k);
+  return tween(e.f[i],e.f[(i+1)%n],k)}
+/* top = deel van het vak dat vrij blijft voor tekst */
+function scene(el,e,{top=0,base=.16,mirror=false,at=.5}={}){
+  const w=el.clientWidth||400,h=el.clientHeight||300,asp=w/h,[x0,x1,y1]=e.box,bw=(x1-x0+44)/(at==.5?1:.52),bh=y1+22;
+  const H=Math.max(bw/asp,bh/(1-base-top)),W=H*asp,mid=(x0+x1)/2,cx=mid+W*(.5-at),fl=H*base;
+  const left=e.wall<0;let s=`<svg viewBox="${cx-W/2} ${-(H-fl)} ${W} ${H}" aria-hidden="true"><g ${mirror?`transform="translate(${2*mid} 0) scale(-1 1)"`:''}>`;
+  s+=`<rect x="${cx-W}" y="0" width="${W*2}" height="${H}" fill="var(--floor)"/>`;
+  if(e.wall!=null)s+=`<rect x="${left?e.wall-12:e.wall}" y="${-y1-14}" width="12" height="${y1+14}" fill="var(--mat)"/>`;
+  if(e.pos)s+=`<rect x="${left?e.wall:x0-14}" y="0" width="${(e.wall>0?e.wall:x1+14)-(left?e.wall:x0-14)}" height="5" rx="2" fill="var(--mat)"/>`;
+  s+=`<g class="b"></g>`;if(e.roll)s+=`<circle cx="${e.roll[0]}" cy="${-e.roll[1]}" r="8" fill="var(--roll)"/><circle cx="${e.roll[0]}" cy="${-e.roll[1]}" r="3" fill="var(--floor)"/>`;
+  el.innerHTML=s+'</g></svg>';const g=el.querySelector('.b');
+  const draw=t=>{g.innerHTML=body(joints(poseAt(e,t)))};draw(0);return draw}
+
+/* ---------- Set samenstellen: 6 gewone + 2 oefeningen per kant = 10 blokken van 60 s ---------- */
+const WORK=50,REST=10;
+const THEMES={mix:{n:'Van alles wat',len:[2,2],wall:[2,3],roll:[1,2]},muur:{n:'Muurpilates',len:[2,3],wall:[5,6],roll:[0,1]},
+ buis:{n:'Buik met buis',len:[2,2],wall:[0,1],roll:[4,4],buik:4},kracht:{n:'Kracht',len:[1,1],wall:[1,3],roll:[0,2]},lenig:{n:'Lenigheid',len:[5,6],wall:[1,3],roll:[1,2],rug:4}};
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('pilates.'+k));localStorage.setItem('pilates.'+k,JSON.stringify(v))}catch{return null}};
+const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
+const opt={theme:'mix',wall:true,roll:true,...store('opt')};if(!THEMES[opt.theme])opt.theme='mix';
+let set=[],recent=store('recent')||[];
+const pool=u=>LIB.filter(e=>!!e.uni==u&&(opt.wall||e.wall==null)&&(opt.roll||!e.roll));
+const off=(n,[a,b])=>n<a?a-n:n>b?n-b:0;
+function cost(s){const t=THEMES[opt.theme],cnt={};let c=0;s.forEach(e=>cnt[e.d]=(cnt[e.d]||0)+1);
+  for(const d in cnt)c+=10*Math.max(0,cnt[d]-(d=='Buik'&&t.buik||d=='Rug'&&t.rug||2));
+  c+=8*Math.max(0,5-Object.keys(cnt).length)+(cnt.Buik?0:8);
+  for(let i=1;i<s.length;i++)if(s[i].d==s[i-1].d)c+=t.buik&&s[i].d=='Buik'?1:4;
+  c+=6*off(s.filter(e=>e.len).length,t.len);if(opt.wall)c+=6*off(s.filter(e=>e.wall!=null).length,t.wall);if(opt.roll)c+=6*off(s.filter(e=>e.roll).length,t.roll);
+  const z=s.at(-1);c+=(z.len?0:20)+(z.pos?0:5);
+  return c+3*s.filter(e=>recent.includes(e.id)).length}
+function order(s){const o=s.map(e=>[e.pos+Math.random()*.9,e]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const l=o.filter(e=>e.len),z=l[l.length-1];if(z){o.splice(o.indexOf(z),1);o.push(z)}return o}
+function make(){recent=set.length?set.map(e=>e.id):recent;const take=(p,n)=>{p=[...p];return Array.from({length:n},()=>p.splice(rnd(p.length),1)[0])};
+  let best,bc=1e9;const pu=pool(true),pb=pool(false);
+  for(let r=0;r<4;r++){let s=order([...take(pu,2),...take(pb,6)]),c=cost(s);
+    for(let i=0;i<900;i++){const n=[...s],k=rnd(8),p=(n[k].uni?pu:pb).filter(e=>!n.includes(e));if(i%4&&p.length)n[k]=p[rnd(p.length)];const o=order(n),d=cost(o);if(d<=c){s=o;c=d}}
+    if(c<bc){bc=c;best=s}}
+  set=best;save()}
+function swap(i){const p=pool(!!set[i].uni).filter(e=>!set.includes(e)).map(e=>{const s=[...set];s[i]=e;return[cost(s)+Math.abs(e.pos-set[i].pos)*2+Math.random()*6,e]}).sort((a,b)=>a[0]-b[0]);
+  if(p.length)set[i]=p[0][1];save()}
+const today=()=>new Date().toDateString();
+function save(){store('set',{day:today(),ids:set.map(e=>e.id)});store('recent',recent);store('opt',opt)}
+
+/* ---------- Overzicht ---------- */
+const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const kind=e=>[e.d,e.len?'lenigheid':'kracht',e.wall!=null&&'muur',e.roll&&'buis'].filter(Boolean).join(', ');
+let cards=[],hero,heroI=0,heroT=0;
+function setHero(){const e=set[heroI%8];hero=scene($('heroScene'),e,innerWidth<800?{top:.5,base:.13}:{top:.27,base:.13,at:.72});$('heroName').textContent=e.n}
+function render(){
+  const ds=[...new Set(set.map(e=>e.d.toLowerCase()))];
+  $('setTitle').textContent='Deze set: '+THEMES[opt.theme].n.toLowerCase();
+  $('sum').textContent=`Samen precies 10 minuten, pauzes meegerekend. Je traint ${ds.slice(0,-1).join(', ')} en ${ds.at(-1)}.`;
+  $('list').innerHTML=set.map((e,i)=>`<li><div class="pic"></div><h3>${e.n}</h3><p class="meta">${kind(e)}<br>${e.uni?'50 seconden per kant':'50 seconden'}</p><p class="how">${e.st} ${e.how}</p><button class="swap" data-i="${i}" aria-label="Vervang ${e.n}">Vervang oefening</button></li>`).join('');
+  drawCards();heroI=0;heroT=0;setHero()}
+function drawCards(){cards=[...document.querySelectorAll('#list .pic')].map((el,i)=>({el,draw:scene(el,set[i]),on:false}));io.disconnect();cards.forEach(c=>io.observe(c.el))}
+const io=new IntersectionObserver(es=>es.forEach(x=>{const c=cards.find(c=>c.el==x.target);if(c)c.on=x.isIntersecting}));
+$('themes').innerHTML=Object.entries(THEMES).map(([k,t])=>`<label><input type="radio" name="theme" id="t-${k}" value="${k}"><span>${t.n}</span></label>`).join('');
+function syncOpt(){$('t-'+opt.theme).checked=true;$('useWall').checked=opt.wall;$('useRoll').checked=opt.roll}
+const renew=()=>{syncOpt();make();render()};
+$('themes').onchange=e=>{opt.theme=e.target.value;if(opt.theme=='muur')opt.wall=true;if(opt.theme=='buis')opt.roll=true;renew()};
+$('useWall').onchange=e=>{opt.wall=e.target.checked;if(!opt.wall&&opt.theme=='muur')opt.theme='mix';renew()};
+$('useRoll').onchange=e=>{opt.roll=e.target.checked;if(!opt.roll&&opt.theme=='buis')opt.theme='mix';renew()};
+$('other').onclick=renew;
+$('list').onclick=e=>{const b=e.target.closest('.swap');if(!b)return;const i=+b.dataset.i;swap(i);render();document.querySelector(`.swap[data-i="${i}"]`).focus({preventScroll:true})};
+const old=store('set');
+if(old?.day==today()&&old.ids?.length==8&&old.ids.every(i=>byId[i]))set=old.ids.map(i=>byId[i]);else{if(old?.ids)recent=old.ids;make()}
+syncOpt();render();
+let tip=scene($('tipPic'),byId.buiszak);
+
+/* ---------- Geluid ---------- */
+let ac,voice=store('voice')??true,wake;
+function beep(f,d=.14){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function say(t){try{speechSynthesis.cancel();if(!voice)return;const u=new SpeechSynthesisUtterance(t);u.lang='nl-NL';const v=speechSynthesis.getVoices().find(v=>/^nl[-_]NL/i.test(v.lang));if(v)u.voice=v;u.rate=1.05;speechSynthesis.speak(u)}catch{}}
+const lock=async on=>{try{if(on)wake=await navigator.wakeLock.request('screen');else{await wake?.release();wake=null}}catch{}};
+
+/* ---------- Speler: el = verstreken seconden in dit blok (0-10 pauze, 10-60 oefenen) ---------- */
+let blocks=[],bi=0,el=0,run=false,last=0,shown="",secShown=-1,pdraw;
+const B=()=>blocks[bi];
+function open(){
+  blocks=set.flatMap(e=>e.uni?[{e,side:1},{e,side:2}]:[{e}]);
+  $('blocks').innerHTML=blocks.map(()=>'<i><b></b></i>').join('');$('play').hidden=false;$('end').hidden=true;$('dlg').showModal();
+  try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{}
+  bi=0;el=0;run=true;last=performance.now();shown='';lock(true);$('pause').focus();stage();tick()}
+function stage(){pdraw=scene($('playScene'),B().e,{base:.14,top:.02,mirror:B().side==2})}
+const kant=b=>b.side?(b.side==1?' (eerste kant)':' (andere kant)'):'';
+function phase(){const b=B(),rest=el<REST,key=bi+(rest?'r':'w');if(key==shown)return;shown=key;secShown=-1;
+  $('dlg').classList.toggle('rest',rest);$('name').textContent=b.e.n;
+  $('fase').textContent=(rest?(b.side==2?'Wissel van kant':bi?'Pauze, straks':'Ga klaar voor'):b.e.d)+(b.side==2&&rest?'':kant(b));
+  $('txt').textContent=rest?(b.side==2?'Dezelfde oefening, nu met je andere kant. ':'')+b.e.st:b.e.how;
+  stage();
+  if(rest)say(b.side==2?'Wissel van kant.':`${b.e.n}. ${b.e.st}`);else{beep(880,.5);say(b.side==2?'Begin.':b.e.how)}}
+function tick(){if(!$('dlg').open||!$('end').hidden)return;const n=performance.now();if(run)el+=(n-last)/1000;last=n;
+  while(el>=REST+WORK){el-=REST+WORK;bi++;if(bi>=blocks.length)return finish()}
+  phase();const rest=el<REST,s=Math.ceil((rest?REST:REST+WORK)-el);
+  if(s!=secShown){secShown=s;$('clock').textContent=s;if(run&&s<=3)beep(rest?660:520);if(run&&!rest&&s==20)say('Nog twintig seconden.');
+    $('left').textContent=`Nog ${mm(Math.ceil((blocks.length-bi)*(REST+WORK)-el))} van deze set`}
+  document.querySelectorAll('#blocks b').forEach((x,i)=>x.style.transform=`scaleX(${i<bi?1:i>bi?0:Math.max(0,(el-REST)/WORK)})`)}
+setInterval(tick,100);
+function setRun(v){run=v;last=performance.now();$('pause').textContent=v?'Pauzeer':'Ga verder';if(!v)try{speechSynthesis.cancel()}catch{};lock(v)}
+function jump(d){if(d<0&&el>REST+3)el=0;else{if(d>0&&bi==blocks.length-1)return finish();bi=Math.max(0,bi+d);el=0}shown='';last=performance.now();tick()}
+function finish(){run=false;lock(false);$('dlg').classList.remove('rest');$('play').hidden=true;$('end').hidden=false;
+  $('endTxt').textContent=`Je set zit erop. Neem nog een paar rustige ademteugen voor je opstaat.`;beep(660,.3);setTimeout(()=>beep(990,.6),250);say('Goed gedaan. Je set zit erop.');$('again').focus()}
+$('dlg').addEventListener('close',()=>{setRun(false);$('start').focus({preventScroll:true})});
+$('start').onclick=()=>{open();setRun(true)};$('stop').onclick=$('close').onclick=()=>$('dlg').close();
+$('again').onclick=()=>{$('dlg').close();renew();scrollTo(0,0)};
+$('pause').onclick=()=>setRun(!run);$('next').onclick=()=>jump(1);$('prev').onclick=()=>jump(-1);
+const showVoice=()=>{$('voice').textContent=voice?'Stem aan':'Stem uit';$('voice').setAttribute('aria-pressed',voice)};showVoice();
+$('voice').onclick=()=>{voice=!voice;store('voice',voice);if(!voice)try{speechSynthesis.cancel()}catch{};showVoice()};
+$('dlg').addEventListener('keydown',e=>{if(!$('end').hidden)return;if(e.key==' '&&e.target.tagName!='BUTTON'){e.preventDefault();setRun(!run)}if(e.key=='ArrowRight')jump(1);if(e.key=='ArrowLeft')jump(-1)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run)lock(true)});
+
+/* ---------- Animatie ---------- */
+let ro;addEventListener('resize',()=>{clearTimeout(ro);ro=setTimeout(()=>{setHero();drawCards();tip=scene($('tipPic'),byId.buiszak);if($('dlg').open&&$('end').hidden)stage()},120)});
+let f0=performance.now();
+function frame(n){const dt=Math.max(0,Math.min(.1,(n-f0)/1000));f0=n;
+  if($('dlg').open){if($('end').hidden&&pdraw){pdraw(Math.max(0,el<REST?0:el-REST))}}
+  else{heroT+=dt;const e=set[heroI%8],cyc=(e.s||2)*e.f.length;if(heroT>Math.max(cyc,Math.ceil(6/cyc)*cyc)){heroI++;heroT=0;setHero()}
+    if(scrollY<innerHeight)hero(heroT);cards.forEach(c=>c.on&&c.draw(n/1000));if(scrollY>400)tip(n/1000)}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
