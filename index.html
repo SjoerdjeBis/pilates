@@ -182,6 +182,9 @@ dialog[open]{opacity:1;transform:none;transition-duration:.28s}
    Arm/been is A(hoek, hoek, voet) of T(x, y, voet): hand/enkel op een vast punt. */
 const A=(u,f=u,ft)=>({u,f,ft}),T=(x,y,ft)=>({x,y,ft});
 const P=(hip,s,a,l,o={})=>({hip,s:Array.isArray(s)?s:[s,s],a,l,...o});
+/* F = figuur van voren: a/l is rechts in beeld, af/lf links. Zonder af/lf wordt de linkerkant gespiegeld. */
+const mir=v=>'x' in v?T(-v.x,v.y,180-(v.ft??0)):A(180-v.u,180-v.f,180-(v.ft??0));
+const F=(hip,s,a,l,o={})=>P(hip,s,a,l,{front:1,af:mir(a),lf:mir(l),...o});
 const floorLeg=T(44,5),behind=A(120,215),kn=T(-72,5,180);
 const LIB=[
 /* staand, muur */
@@ -356,6 +359,53 @@ const LIB=[
  f:[P([0,12],[120,70],A(-70,-22),A(75,-60,-40),{h:45}),P([-40,31],[230,180],A(40,88),A(185,50,70),{h:155})]},
 {id:'zeemeermin',n:'De zeemeermin',d:'Taille',len:1,uni:1,pos:6,s:3.2,st:'Zit met je benen gevouwen opzij, één arm omhoog.',how:'Reik omhoog en buig lang opzij, over je steunende hand. Voel je flank openen en kom op je uitademing terug.',
  f:[P([0,13],90,A(96),A(-4,176,180),{af:A(-55,-50),lf:A(-4,176,180)}),P([0,13],[72,42],A(40,15),A(-4,176,180),{af:T(48,5),lf:A(-4,176,180),h:35})]},
+/* vloeiend (flow): beweegt zonder stops door alle houdingen heen. Ideeen uit tai chi, Afrikaanse dans, capoeira, yoga en vechtsport */
+{id:'wiegen',n:'Heupen wiegen',d:'Heupen',flow:1,len:1,pos:0,s:.9,st:'Voeten iets breder dan je heupen, knieën zacht.',how:'Laat je heupen van links naar rechts zwaaien en teken er een kommetje mee. Je armen en schouders hangen los en wiegen vanzelf mee.',
+ f:[F([13,86],[102,82],A(-62,-30),T(18,5),{af:A(-112,-85)}),F([0,80],90,A(-75,-60),T(18,5)),F([-13,86],[78,98],A(-68,-95),T(18,5),{af:A(-118,-150)}),F([0,80],90,A(-75,-60),T(18,5))]},
+{id:'acht',n:'Liggende acht',d:'Taille',flow:1,len:1,pos:0,s:.8,st:'Voeten breed, handen losjes voor je borst.',how:'Teken met beide handen een grote liggende acht in de lucht. Verplaats je gewicht mee, zodat je heupen, rug en armen samen draaien.',
+ f:(m=>[m(0),m(1,A(45,50),A(0,28)),m(1.3,A(5,5),A(-22,-8)),m(1,A(-45,-50),A(-62,-45)),m(0),m(-1,mir(A(0,28)),mir(A(45,50))),m(-1.3,mir(A(-22,-8)),mir(A(5,5))),m(-1,mir(A(-62,-45)),mir(A(-45,-50)))])((x,a=A(-75,170),af=mir(a))=>F([x*12,80-Math.abs(x)*3],[90+x*5,90-x*10],a,T(28,5),{af}))},
+{id:'wolken',n:'Wolkenhanden',d:'Benen',flow:1,pos:0,s:1.5,st:'Voeten breed, zak in je knieën, handen voor je lijf.',how:'Schuif je gewicht langzaam van been naar been. Je handen draaien om en om een cirkel, alsof je wolken opzij strijkt.',
+ f:[F([15,70],[93,88],T(46,144),T(34,5),{af:T(0,102)}),F([0,64],90,T(38,96),T(34,5),{af:T(-14,136)}),F([-15,70],[87,92],T(0,102),T(34,5),{af:T(-46,144)}),F([0,64],90,T(14,136),T(34,5),{af:T(-38,96)})]},
+{id:'golf',n:'Golf door je rug',d:'Rug',flow:1,len:1,pos:0,s:1.2,st:'Voeten op heupbreedte, knieën zacht.',how:'Rol af met een ronde rug. Kom omhoog als een golf: eerst je knieën, dan je heupen, je borst en als laatste je hoofd.',
+ f:[P([0,89],90,A(88,92),T(0,5),{h:92}),P([-8,86],[72,35],A(-20,-10),T(0,5),{h:0}),P([-12,80],[42,-45],A(-90,-95),T(0,5),{h:-70}),P([4,74],[72,-10],A(-100,-110),T(0,5),{h:-55}),P([12,80],[106,62],A(-105,-95),T(0,5),{h:15}),P([8,86],[104,108],A(-60,-20),T(0,5),{h:112})]},
+{id:'armzwaai',n:'Molenwiek met je armen',d:'Armen',flow:1,pos:0,s:.6,st:'Voeten op heupbreedte, armen los.',how:'Zwaai je armen om en om in grote cirkels, als een molen. Veer mee in je knieën en laat je borstkas meedraaien.',
+ f:[90,0,-90,-180].map((h,i)=>P([0,i%2?82:88],[90,i%2?90:i?95:83],A(h,h+8),T(6,5),{af:A(h+180,h+188),lf:T(-6,5),h:90}))},
+{id:'slinger',n:'Slingeren opzij',d:'Taille',flow:1,len:1,pos:0,s:1,st:'Voeten breed, armen samen naar één kant.',how:'Laat je armen vallen, zak door je knieën en zwaai door naar de andere kant omhoog. Maak je flank lang aan het eind van elke zwaai.',
+ f:[F([15,80],[82,68],A(38,42),T(32,5),{af:A(62,42)}),F([0,64],90,A(-82,-86),T(32,5)),F([-15,80],[98,112],A(118,138),T(32,5),{af:A(142,138)}),F([0,64],90,A(-82,-86),T(32,5))]},
+{id:'ginga',n:'Ginga',d:'Benen',flow:1,pos:0,s:.85,st:'Voeten breed, zak in je knieën, één arm voor je gezicht.',how:'Stap om en om met één voet schuin naar achteren en veer terug door het midden. De arm aan de kant van je achterste been beschermt je gezicht.',
+ f:[P([-10,64],[64,68],A(-25,75),T(-58,11,-60),{af:A(-140,-110),lf:T(14,5),h:78}),P([0,66],[74,78],A(-60,20),T(14,5),{af:A(-60,20),lf:T(14,5),h:84}),P([-10,64],[64,68],A(-140,-110),T(14,5),{af:A(-25,75),lf:T(-58,11,-60),h:78}),P([0,66],[74,78],A(-60,20),T(14,5),{af:A(-60,20),lf:T(14,5),h:84})]},
+{id:'aardestap',n:'Aardse stap',d:'Benen',flow:1,pos:0,s:.5,st:'Knieën diep, borst iets naar voren, voeten stevig in de grond.',how:'Til op het ritme om en om een voet en stamp zacht neer. Open je borst als je voet omhoog gaat en maak hem rond als je landt.',
+ f:(o=>[P([-14,74],[56,78],A(-165,-60),T(12,24,-15),{lf:T(-6,5),...o}),P([-16,66],[66,40],A(-45,5),T(8,5),{lf:T(-6,5),h:35}),P([-14,74],[56,78],A(-165,-60),T(8,5),{lf:T(-2,24,-15),...o}),P([-16,66],[66,40],A(-45,5),T(8,5),{lf:T(-6,5),h:35})])({h:82})},
+{id:'dansknie',n:'Dansende knieheffing',d:'Buik',flow:1,pos:0,s:.8,st:'Voeten op heupbreedte, armen hoog.',how:'Draai je knie naar buiten en omhoog en breng je elleboog ernaartoe. Zwaai je armen weer open en ga vloeiend door naar de andere kant.',
+ f:(o=>[o,F([-5,90],[84,68],A(-55,70),A(22,-88,-40),{af:A(125,105),lf:T(-9,5,180)}),o,F([5,90],[96,112],A(55,75),T(9,5),{af:A(235,110),lf:A(158,268,220)})])(F([0,85],90,A(48,72),T(12,5)))},
+{id:'zijstap',n:'Zijstap met vleugels',d:'Armen',flow:1,pos:0,s:.8,st:'Voeten breed, armen laag naast je.',how:'Stap opzij, sluit je andere voet aan en til je armen als vleugels op. Zak door het midden en golf naar de andere kant.',
+ f:[F([24,88],[94,88],A(35,-5),T(30,5),{lf:T(8,5,180)}),F([0,70],90,A(-50,-20),T(30,5)),F([-24,88],[86,92],A(35,-5),T(-8,5),{lf:T(-30,5,180)}),F([0,70],90,A(-50,-20),T(30,5))]},
+{id:'halvemaan',n:'Halve maan met je been',d:'Heupen',flow:1,uni:1,pos:0,s:1,st:'Sta op één been, je andere voet licht voor je gekruist.',how:'Zwaai je been in een boog van binnen naar buiten en laat het terugvallen. Je armen zwaaien de andere kant op. Houd de boog zo laag als je wilt.',
+ f:[F([-2,88],[92,86],A(-20,10),A(-100,-132,-50),{af:A(215,190),lf:T(-8,5,180)}),F([-6,90],[94,94],A(20,50),A(-58,-62,-10),{af:A(175,165),lf:T(-8,5,180)}),F([-10,89],[104,102],A(60,85),A(-14,-10,15),{af:A(150,125),lf:T(-8,5,180)}),F([-6,87],[94,92],A(10,30),A(-48,-92,-20),{af:A(190,180),lf:T(-8,5,180)})]},
+{id:'duwstap',n:'Duwen als een golf',d:'Benen',flow:1,uni:1,pos:0,s:1.3,st:'Grote stap, één voet voor, handen bij je borst.',how:'Schuif je gewicht naar voren en duw je handen zacht van je af. Trek terug op je achterste been, met je handen in een boog langs je heupen.',
+ f:[P([-18,68],[96,92],A(-75,60),T(-40,5),{lf:T(34,5)}),P([0,64],[88,86],A(-30,40),T(-40,5),{lf:T(34,5)}),P([15,66],[84,82],A(2,8),T(-40,5),{lf:T(34,5)}),P([0,64],[90,84],A(-50,-30),T(-40,5),{lf:T(34,5)})]},
+{id:'kraan',n:'Vliegende kraanvogel',d:'Billen',flow:1,uni:1,pos:0,s:1.5,st:'Sta op één been, je andere knie hoog, armen als vleugels.',how:'Strek je been langzaam naar achteren terwijl je borst naar voren komt. Vouw terug naar je hoge knie zonder je voet neer te zetten.',
+ f:[P([0,89],90,A(40,10),A(12,-95,-20),{af:A(140,170),lf:T(2,5)}),P([-6,87],[60,56],A(0,-15),A(-80,-125,-80),{af:A(185,200),lf:T(2,5),h:62}),P([-8,87],[24,18],A(18,24),A(184,180,200),{af:A(165,172),lf:T(2,5),h:30}),P([-6,87],[60,56],A(10,-5),A(-80,-140,-80),{af:A(170,190),lf:T(2,5),h:62})]},
+{id:'krijger',n:'Dansende krijger',d:'Taille',flow:1,uni:1,pos:0,s:1.4,st:'Voeten heel breed, zak in één knie, armen gespreid.',how:'Reik over je gebogen knie met je arm in een boog boven je hoofd. Golf terug en leun de andere kant op, je voorste arm omhoog.',
+ f:[F([12,60],90,A(0,2),T(44,5)),F([12,58],[56,40],T(56,46),T(44,5),{af:A(75,45)}),F([12,60],90,A(30,45),T(44,5),{af:A(150,165)}),F([6,64],[108,120],A(95,125),T(44,5),{af:A(228,245)})]},
+{id:'duikhond',n:'Duikende hond',d:'Armen',flow:1,pos:1,s:1.3,st:'Heupen hoog, handen en voeten op de mat.',how:'Duik met je borst laag tussen je handen door en kom omhoog in een lange boog. Rond je rug en golf terug. Te zwaar? Zet je knieën neer.',
+ f:[P([-30,77],-38,T(50,5),T(-84,9,-40),{h:-48}),P([-12,46],[-14,-14],T(50,5),T(-84,11,-60),{h:5}),P([1,21],[26,66],T(50,5),T(-84,11,-65),{h:82}),P([-14,54],[28,-14],T(50,5),T(-84,11,-60),{h:-45})]},
+{id:'rolbeer',n:'Rollende beer',d:'Buik',flow:1,pos:1,s:1,st:'Op handen en voeten, knieën net los van de mat.',how:'Rol je lijf in een cirkel: heupen naar achteren, rug rond omhoog, schouders over je handen en laag terug. Je knieën blijven zweven.',
+ f:[P([-46,50],[0,2],T(36,5),T(-66,12,-70),{h:5}),P([-38,58],[30,-34],T(36,5),T(-66,12,-70),{h:-55}),P([-26,54],[4,-8],T(36,5),T(-66,12,-70),{h:0}),P([-34,48],[-12,14],T(36,5),T(-66,12,-70),{h:40})]},
+{id:'spiraal',n:'Lage uitval met spiraal',d:'Heupen',flow:1,uni:1,len:1,pos:1,s:1.4,st:'Eén voet ver voor, handen op de mat ernaast.',how:'Draai open en laat je arm een grote boog naar het plafond maken. Draai terug, schuif je heupen naar achteren en strek je voorste been.',
+ f:[P([-10,38],[20,14],T(48,5),T(-79,11,-60),{af:T(48,5),lf:T(34,5),h:20}),P([-8,36],[24,20],A(92,90),T(-79,11,-60),{af:T(48,5),lf:T(34,5),h:55}),P([-10,38],[20,14],A(20,-20),T(-79,11,-60),{af:T(48,5),lf:T(34,5),h:20}),P([-34,51],[-2,-20],T(48,5),T(-79,11,-60),{af:T(48,5),lf:T(34,5,45),h:-30})]},
+{id:'poort',n:'Poort met grote boog',d:'Rug',flow:1,uni:1,len:1,pos:1,s:1.5,st:'Op één knie, je andere been gestrekt opzij.',how:'Buig over je gestrekte been met je arm boven je hoofd. Zwaai in één boog door naar de andere kant, tot je hand de mat raakt.',
+ f:[F([0,50],90,A(5,10),T(78,5,40),{af:A(175,170),lf:A(-90,180,180)}),F([0,50],[70,46],T(58,40),T(78,5,40),{af:A(75,30),lf:A(-90,180,180)}),F([0,50],90,A(60,80),T(78,5,40),{af:A(140,130),lf:A(-90,180,180)}),F([-3,50],[144,168],A(110,150),T(78,5,40),{af:T(-62,5),lf:A(-90,180,180)})]},
+{id:'golfbrug',n:'Brug met armboog',d:'Billen',flow:1,pos:4,s:1.5,st:'Op je rug, voeten op de mat, armen langs je lijf.',how:'Rol je heupen omhoog en laat je armen in een boog boven je hoofd zakken. Rol wervel voor wervel af terwijl je armen terugzweven.',
+ f:[P([0,9],180,A(-2),floorLeg),P([-4,26],[200,199],A(75,85),floorLeg,{h:182}),P([-7,38],[209,212],A(172,176),floorLeg,{h:182}),P([-3,20],[192,192],A(110,100),floorLeg,{h:181})]},
+{id:'krab',n:'Krab met reik',d:'Billen',flow:1,pos:6,s:1.1,st:'Zit met je handen achter je, voeten plat, billen los.',how:'Duw je heupen omhoog en reik met één arm in een boog over je hoofd. Zak laag door het midden en reik met je andere arm.',
+ f:(o=>[o,P([-2,46],[172,176],A(105,150),T(42,5),{af:T(-50,5),h:200}),o,P([-2,46],[172,176],T(-50,5),T(42,5),{af:A(105,150),h:200})])(P([-4,20],[138,136],T(-50,5),T(42,5),{af:T(-50,5),h:110}))},
+{id:'schommel',n:'Schommelen op je rug',d:'Buik',flow:1,pos:6,s:.9,st:'Zit met een ronde rug, benen lang voor je.',how:'Rol naar achteren tot je schouderbladen, nooit op je nek. Rol terug, laat je benen uitvloeien en reik ver naar voren.',
+ f:[P([-10,10],[66,20],A(-5,0),A(3,-3,70),{h:-15}),P([-14,11],[125,85],A(-10,5),A(48,-30,20),{h:60}),P([-24,24],[208,184],A(5,0),A(112,100,80),{h:165}),P([-14,11],[135,95],A(0,10),A(60,-20,20),{h:70})]},
+{id:'zitgolf',n:'Zittende golf',d:'Rug',flow:1,len:1,pos:6,s:1.6,st:'Zit in kleermakerszit, één hand naast je.',how:'Buig lang opzij met je arm boven je hoofd. Laat je armen door het midden stromen en ga door naar de andere kant.',
+ f:[F([0,14],[74,50],T(50,5),A(22,205,190),{af:A(80,30)}),F([0,14],90,A(48,75),A(22,205,190)),F([0,14],[106,130],A(100,150),A(22,205,190),{af:T(-50,5)}),F([0,14],90,A(48,75),A(22,205,190))]},
+{id:'kindslang',n:'Van kind naar slang',d:'Rug',flow:1,len:1,pos:1.8,s:1.5,st:'Kindhouding, armen lang naar voren.',how:'Glijd laag naar voren en laat je borst als een slang omhoog komen. Rond je rug en zak uitademend terug op je hielen.',
+ f:[P([-54,21],[10,-14],T(54,5),T(-56,7,180),{h:-20}),P([-18,49],[-20,-10],T(54,5),T(-56,7,180),{h:10}),P([12,40],[-6,48],T(54,5),T(-56,7,180),{h:75}),P([-20,47],[35,-25],T(54,5),T(-56,7,180),{h:-55})]},
 ];
 const byId=Object.fromEntries(LIB.map(e=>[e.id,e]));
 
@@ -369,37 +419,50 @@ function ik(o,t,l1,l2,b){let dx=t.x-o[0],dy=t.y-o[1],d=Math.hypot(dx,dy)||.01;
   const u=base+b*c,k=go(o,u,l1),e=[o[0]+dx/d*m,o[1]+dy/d*m];return{u,f:Math.atan2(e[1]-k[1],e[0]-k[0])/R,ft:t.ft,k:rek}}
 const spine=p=>{const m=go(p.hip,p.s[0],29);return[m,go(m,p.s[1],29)]};
 const LEN={a:[28,26,-1],l:[44,42,1]};
-function solve(p,k,o){const v=p[k],[l1,l2,b]=LEN[k[0]];return 'x' in v?ik(o,v,l1,l2,b):v}
+/* Waar een arm of been begint; van voren zitten schouders en heupen uit elkaar */
+const root=(p,k)=>{const arm=k[0]=='a',o=arm?spine(p)[1]:p.hip;return p.front?go(o,p.s[+arm]+(k[1]?90:-90),arm?9:5):o};
+function solve(p,k){const v=p[k],[l1,l2,b]=LEN[k[0]];return 'x' in v?ik(root(p,k),v,l1,l2,p.front&&k[1]?-b:b):v}
 const full=p=>({af:p.a,lf:p.l,h:p.s[1],...p});
 const near=(a,b)=>b-Math.round((b-a)/360)*360;
 function tween(p,q,t){
   const r={hip:[mix(p.hip[0],q.hip[0],t),mix(p.hip[1],q.hip[1],t)],s:[mix(p.s[0],q.s[0],t),mix(p.s[1],q.s[1],t)],h:mix(p.h,q.h,t)};
   for(const k of['a','af','l','lf']){const v=p[k],w=q[k];
     if('x' in v&&'x' in w)r[k]={x:mix(v.x,w.x,t),y:mix(v.y,w.y,t),ft:mix(v.ft??0,w.ft??0,t)};
-    else{const o=z=>k[0]=='a'?spine(z)[1]:z.hip,a=solve(p,k,o(p)),b=solve(q,k,o(q));
+    else{const a=solve(p,k),b=solve(q,k);
       r[k]={u:mix(a.u,near(a.u,b.u),t),f:mix(a.f,near(a.f,b.f),t),ft:mix(a.ft??0,b.ft??0,t),k:mix(a.k??1,b.k??1,t)}}}
   return r}
-function joints(p){const[m,n]=spine(p),j={hip:p.hip,m,n,head:go(n,p.h,19)};
-  for(const k of['a','af','l','lf']){const o=k[0]=='a'?n:p.hip,v=solve(p,k,o),[l1,l2]=LEN[k[0]],c=v.k??1,e=go(o,v.u,l1*c),z=go(e,v.f,l2*c);
+/* Vloeiende beweging: elke hoek en elk punt volgt een doorlopende kromme door alle houdingen, zonder stops en zonder door te schieten */
+const slope=(a,b)=>a*b<=0?0:2*a*b/(a+b);
+function curve(v,ang){const n=v.length;v=[...v];if(ang)for(let i=1;i<n;i++)v[i]=near(v[i-1],v[i]);
+  const turn=ang?near(v[n-1],v[0])-v[0]:0,at=i=>{const q=Math.floor(i/n);return v[i-q*n]+q*turn};
+  return x=>{const i=Math.floor(x),t=x-i,b=at(i),c=at(i+1),d=c-b,m=slope(b-at(i-1),d),w=slope(d,at(i+2)-c);return b+m*t*(1-t)*(1-t)+d*t*t*(3-2*t)-w*t*t*(1-t)}}
+function flowing(e){const f=e.f,c=g=>curve(f.map(g)),hx=c(p=>p.hip[0]),hy=c(p=>p.hip[1]),s0=c(p=>p.s[0]),s1=c(p=>p.s[1]),h=c(p=>p.h);
+  const limbs=['a','af','l','lf'].map(k=>{if(f.every(p=>'x' in p[k])){const x=c(p=>p[k].x),y=c(p=>p[k].y),ft=c(p=>p[k].ft??0);return[k,t=>({x:x(t),y:y(t),ft:ft(t)})]}
+    const v=f.map(p=>solve(p,k)),u=curve(v.map(a=>a.u),1),w=curve(v.map(a=>a.f),1),ft=curve(v.map(a=>a.ft??0),1),z=curve(v.map(a=>a.k??1));return[k,t=>({u:u(t),f:w(t),ft:ft(t),k:z(t)})]});
+  return t=>{const r={hip:[hx(t),hy(t)],s:[s0(t),s1(t)],h:h(t),front:f[0].front};for(const[k,g]of limbs)r[k]=g(t);return r}}
+function joints(p){const[m,n]=spine(p),j={hip:p.hip,m,n,head:go(n,p.h,19),front:p.front};
+  for(const k of['a','af','l','lf']){const o=root(p,k),v=solve(p,k),[l1,l2]=LEN[k[0]],c=v.k??1,e=go(o,v.u,l1*c),z=go(e,v.f,l2*c);
     j[k]=[o,e,z];if(k[0]=='l')j[k].push(go(z,v.ft??0,11))}
   return j}
 const pt=([x,y])=>x.toFixed(3)+' '+(-y).toFixed(3);
 const line=(a,w,c)=>`<path d="M${a.map(pt).join('L')}" stroke="var(--${c})" stroke-width="${w}"/>`;
 /* Hoofd als één vast geheel (kruin omhoog, gezicht naar rechts) dat in zijn geheel meedraait: zo kan het haar niet los bewegen */
 const HEAD='<circle cx="-6" cy="-11.4" r="5" fill="var(--hair)"/><circle cx="10" cy="1.6" r="1.9" fill="var(--skin)"/><circle r="10.5" fill="var(--skin)"/><path d="M8 -7.4A11 11 0 0 0 -9 6.3C-5.8 6.4 -3.6 4 -3.2 .4C-2.6 -3.4 3.4 -4.2 8 -7.4Z" fill="var(--hair)"/>';
-const head=j=>{const x=j.head[0]-j.n[0],y=j.head[1]-j.n[1];return `<g transform="translate(${pt(j.head)}) rotate(${(90-Math.atan2(y,x)/R).toFixed(2)})">${HEAD}</g>`};
+const head=j=>{const x=j.head[0]-j.n[0],y=j.head[1]-j.n[1];return `<g transform="translate(${pt(j.head)}) rotate(${(90-Math.atan2(y,x)/R).toFixed(2)})">${j.front?HEADF:HEAD}</g>`};
+const HEADF='<circle cy="-13" r="5" fill="var(--hair)"/><circle r="11" fill="var(--hair)"/><path d="M-8.4 -1.5C-4 -2 -1 -4 0 -6.5C1 -4 4 -2 8.4 -1.5C9.5 6 5 10.5 0 10.5S-9.5 6 -8.4 -1.5Z" fill="var(--skin)"/>';
 function body(j){
   const leg=(l,c,s)=>line([l[2],l[3]],7,s)+line(l.slice(0,3),12,c);
+  if(j.front)return `<g fill="none" stroke-linecap="round" stroke-linejoin="round">${leg(j.lf,'leg','skin')}${leg(j.l,'leg','skin')}${line([j.n,j.head],8,'skin')}<path d="M${pt(j.hip)}Q${pt([2*j.m[0]-(j.hip[0]+j.n[0])/2,2*j.m[1]-(j.hip[1]+j.n[1])/2])} ${pt(j.n)}" stroke="var(--top)" stroke-width="22"/>${head(j)}${line(j.af,8,'skin')}${line(j.a,8,'skin')}</g>`;
   return `<g fill="none" stroke-linecap="round" stroke-linejoin="round">${line(j.af,8,'skinfar')}${leg(j.lf,'legfar','skinfar')}`+
    `${line([j.n,j.head],8,'skin')}<path d="M${pt(j.hip)}Q${pt([2*j.m[0]-(j.hip[0]+j.n[0])/2,2*j.m[1]-(j.hip[1]+j.n[1])/2])} ${pt(j.n)}" stroke="var(--top)" stroke-width="16"/>`+
    `${leg(j.l,'leg','skin')}${head(j)}`+
    `${line(j.a,8,'skin')}</g>`}
-for(const e of LIB){e.f=e.f.map(full);let b=[1e9,-1e9,0];
-  e.f.forEach((p,i)=>{for(const t of[0,.5]){const j=joints(tween(p,e.f[(i+1)%e.f.length],t));
+for(const e of LIB){e.f=e.f.map(full);if(e.flow)e.go=flowing(e);let b=[1e9,-1e9,0];
+  e.f.forEach((p,i)=>{for(const t of e.go?[0,.25,.5,.75]:[0,.5]){const j=joints(e.go?e.go(i+t):tween(p,e.f[(i+1)%e.f.length],t));
     for(const q of[j.head,j.hip,...j.a,...j.af,...j.l,...j.lf]){b[0]=Math.min(b[0],q[0]);b[1]=Math.max(b[1],q[0]);b[2]=Math.max(b[2],q[1])}}});
   e.box=b}
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
-function poseAt(e,t){const s=(e.s||2),n=e.f.length,x=t/s,i=Math.floor(x)%n;let k=Math.min(1,(x%1)/(s<1?1:.82));k=calm.matches?0:k*k*(3-2*k);
+function poseAt(e,t){const s=(e.s||2),n=e.f.length,x=t/s,i=Math.floor(x)%n;if(e.go)return e.go(calm.matches?i:x%n);let k=Math.min(1,(x%1)/(s<1?1:.82));k=calm.matches?0:k*k*(3-2*k);
   return tween(e.f[i],e.f[(i+1)%n],k)}
 /* top = deel van het vak dat vrij blijft voor tekst */
 function scene(el,e,{top=0,base=.16,mirror=false,at=.5,size}={}){
@@ -415,8 +478,9 @@ function scene(el,e,{top=0,base=.16,mirror=false,at=.5,size}={}){
 
 /* ---------- Set samenstellen: 6 gewone + 2 oefeningen per kant = 10 blokken van 60 s ---------- */
 const WORK=50,REST=10;
-const THEMES={mix:{n:'Van alles wat',len:[2,2],wall:[2,3],roll:[1,2]},muur:{n:'Muurpilates',len:[2,3],wall:[5,6],roll:[0,1]},
- buis:{n:'Buik met buis',len:[2,2],wall:[0,1],roll:[4,4],buik:4},kracht:{n:'Kracht',len:[1,1],wall:[1,3],roll:[0,2]},lenig:{n:'Lenigheid',len:[5,6],wall:[1,3],roll:[1,2],rug:4}};
+const THEMES={mix:{n:'Van alles wat',flow:[1,2],len:[2,2],wall:[2,3],roll:[1,2]},vloei:{n:'Vloeiend en dansend',flow:[8,8],len:[3,5],wall:[0,0],roll:[0,0]},
+ muur:{n:'Muurpilates',len:[2,3],wall:[5,6],roll:[0,1]},
+ buis:{n:'Buik met buis',len:[2,2],wall:[0,1],roll:[4,4],buik:4},kracht:{n:'Kracht',len:[1,1],wall:[1,3],roll:[0,2]},lenig:{n:'Lenigheid',flow:[0,1],len:[5,6],wall:[1,3],roll:[1,2],rug:4}};
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('pilates.'+k));localStorage.setItem('pilates.'+k,JSON.stringify(v))}catch{return null}};
 const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
 const opt={theme:'mix',wall:true,roll:true,...store('opt')};if(!THEMES[opt.theme])opt.theme='mix';
@@ -429,6 +493,12 @@ const BASE=[
 ['mix-2','Zijplank en superman','mix','afrollen muurplank superman* zijplank* oprollen brug dips buisheup'],
 ['mix-3','Staande crunch en zeemeermin','mix','squat staandecrunch* heupbuiging pijl binnenbeen buisborst buistik zeemeermin*'],
 ['mix-4','Plank, hond en brug','mix','bergklim knieleun knieduw knieheuprek beer plankhond* eenbeenbrug* kind'],
+['vloei-1','Heupen wiegen en golven','vloei','wiegen* golf* wolken spiraal duikhond poort golfbrug zitgolf'],
+['vloei-2','Ginga en halve maan','vloei','wiegen ginga* halvemaan* slinger rolbeer spiraal krab kindslang'],
+['vloei-3','Wolkenhanden en kraanvogel','vloei','acht wolken* duwstap kraan* zijstap golf golfbrug zitgolf'],
+['vloei-4','Aardse stap en molenwiek','vloei','wiegen aardestap* armzwaai* dansknie krijger poort schommel kindslang'],
+['vloei-5','Dansende krijger en duikende hond','vloei','slinger golf krijger* duwstap duikhond* rolbeer krab zitgolf'],
+['vloei-6','Liggende acht en ginga, helemaal staand','vloei','acht* armzwaai kraan ginga* zijstap halvemaan aardestap golf'],
 ['muur-1','Diepe hurk en halve hond','muur','muurpush muurhurk* halvehond* kuitenkel onderarmplank muurmars beenstrek naald'],
 ['muur-2','Plank en brug aan de muur','muur','muurengel beenachter uitvalstap muurtik muurplank* muurbrug* vzit katkoe'],
 ['muur-3','Marcheren en crunchen','muur','uitval muurknie afrollen heupbuiging muurmars* muurcrunch* beencirkel vooruit'],
@@ -466,6 +536,7 @@ function cost(s,o=opt){const t=THEMES[o.theme],cnt={};let c=0;s.forEach(e=>cnt[e
   c+=8*Math.max(0,5-Object.keys(cnt).length)+(cnt.Buik?0:8);
   for(let i=1;i<s.length;i++)if(s[i].d==s[i-1].d)c+=t.buik&&s[i].d=='Buik'?1:4;
   c+=6*off(s.filter(e=>e.len).length,t.len);if(o.wall)c+=6*off(s.filter(e=>e.wall!=null).length,t.wall);if(o.roll)c+=6*off(s.filter(e=>e.roll).length,t.roll);
+  const [fa,fb]=t.flow||[0,0];c+=15*off(s.filter(e=>e.flow).length,[o.fixed&&fa<8?0:fa,fb]);
   const z=s.at(-1);c+=(z.len?0:20)+(z.pos?0:5);
   return o.fixed?c:c+3*s.filter(e=>recent.includes(e.id)).length}
 function order(s){const o=s.map(e=>[e.pos+Math.random()*.9,e]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -488,7 +559,7 @@ function save(){store('set',{day:today(),ids:set.map(e=>e.id),key});store('recen
 
 /* ---------- Overzicht ---------- */
 const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-const kind=e=>[e.d,e.len?'lenigheid':'kracht',e.wall!=null&&'muur',e.roll&&'buis'].filter(Boolean).join(', ');
+const kind=e=>[e.d,e.flow?'vloeiend':e.len?'lenigheid':'kracht',e.wall!=null&&'muur',e.roll&&'buis'].filter(Boolean).join(', ');
 let cards=[],hero,heroI=0,heroT=0;
 function setHero(){const e=set[heroI%8];hero=scene($('heroScene'),e,innerWidth<800?{top:.5,base:.13}:{top:.27,base:.13,at:.72});$('heroName').textContent=e.n}
 /* Kort laten binnenkomen; bij 'minder beweging' alleen vervagen */
@@ -496,7 +567,7 @@ const enter=(el,{y=8,ms=280,wait=0}={})=>el.animate([{opacity:0,transform:calm.m
 function render(){
   const ds=[...new Set(set.map(e=>e.d.toLowerCase()))];
   $('setTitle').textContent=key?SETS.find(x=>x.key==key).n:'Deze set: '+THEMES[opt.theme].n.toLowerCase();
-  $('sum').textContent=`Samen precies 10 minuten, pauzes meegerekend. Je traint ${ds.slice(0,-1).join(', ')} en ${ds.at(-1)}.`;
+  $('sum').textContent=`Samen precies 10 minuten, pauzes meegerekend. Je traint ${ds.slice(0,-1).join(', ')} en ${ds.at(-1)}.`+(set.filter(e=>e.flow).length>5?' Beweeg in één stroom door: ook tijdens de wissel hoef je niet stil te staan.':'');
   $('list').innerHTML=set.map((e,i)=>`<li><div class="pic"></div><h3>${e.n}</h3><p class="meta">${kind(e)}<br>${e.uni?'50 seconden per kant':'50 seconden'}</p><p class="how">${e.st} ${e.how}</p><div class="does"><button class="swap" data-i="${i}" aria-label="Vervang ${e.n} in deze set">Vervang</button><button class="swap" data-weg="${i}" aria-label="Haal ${e.n} van de hele website">Nooit meer tonen</button></div></li>`).join('');
   drawCards();drawGone();heroI=0;heroT=0;setHero()}
 function drawGone(){$('gone').hidden=!weg.size;$('goneList').innerHTML=[...weg].map(i=>`<li><span>${byId[i].n}</span><button class="swap" data-terug="${i}" aria-label="Zet ${byId[i].n} terug">Zet terug</button></li>`).join('')}
@@ -560,8 +631,8 @@ function makeGong(ac){const sr=ac.sampleRate,n=Math.round(sr*4.5),buf=ac.createB
   for(let i=0;i<n;i++)d[i]*=.98/m;return buf}
 function play(buf){const s=ac.createBufferSource();s.buffer=buf;s.connect(out);s.start();return s}
 /* Volle slag, en zachter zodra de stem begint */
-const gong=()=>{if(!ac||!gongBuf)return beep(660,.8);const s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime;s.buffer=gongBuf;s.connect(g).connect(out);
-  if(voice){g.gain.setValueAtTime(1,t+.9);g.gain.linearRampToValueAtTime(.15,t+1.5)}s.start()};
+const gong=(vol=1)=>{vol=vol||1;if(!ac||!gongBuf)return beep(660,.8);const s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime;g.gain.value=vol;s.buffer=gongBuf;s.connect(g).connect(out);
+  if(voice){g.gain.setValueAtTime(vol,t+.9);g.gain.linearRampToValueAtTime(.15*vol,t+1.5)}s.start()};
 
 /* Stem: opgenomen Nederlandse fragmenten uit stem/ (zie stem/maak-stem.mjs). Ontbreekt er een,
    dan een Nederlandse stem van het apparaat zelf, en nooit een stem in een andere taal. */
@@ -589,15 +660,15 @@ function stage(){pdraw=scene($('playScene'),B().e,{base:.14,top:.02,mirror:B().s
 const kant=b=>b.side?(b.side==1?' (eerste kant)':' (andere kant)'):'';
 function phase(){const b=B(),rest=el<REST,key=bi+(rest?'r':'w');if(key==shown)return;shown=key;secShown=-1;
   $('dlg').classList.toggle('rest',rest);$('name').textContent=b.e.n;
-  $('fase').textContent=(rest?(b.side==2?'Wissel van kant':bi?'Pauze, straks':'Ga klaar voor'):b.e.d)+(b.side==2&&rest?'':kant(b));
+  $('fase').textContent=(rest?(b.side==2?'Wissel van kant':bi?(b.e.flow?'Vloei door naar':'Pauze, straks'):'Ga klaar voor'):b.e.d)+(b.side==2&&rest?'':kant(b));
   $('txt').textContent=rest?(b.side==2?'Dezelfde oefening, nu met je andere kant. ':'')+b.e.st:b.e.how;
   if(staged!=bi){stage();if(staged>=0)enter($('playScene'),{y:0});staged=bi}
-  if(rest){const w=due?1400:0;if(due)gong();due=false;b.side==2?say('wissel','Wissel van kant.',w):say(b.e.id+'-st',`${b.e.n}. ${b.e.st}`,w)}
-  else{beep(880,.5);b.side==2?say('begin','Begin.',450):say(b.e.id+'-how',b.e.how,450)}}
+  if(rest){const w=due?1400:0;if(due)gong(b.e.flow&&.3);due=false;b.side==2?say('wissel','Wissel van kant.',w):say(b.e.id+'-st',`${b.e.n}. ${b.e.st}`,w)}
+  else{if(!b.e.flow)beep(880,.5);b.side==2?say('begin','Begin.',450):say(b.e.id+'-how',b.e.how,450)}}
 function tick(){if(!$('dlg').open||!$('end').hidden)return;const n=performance.now();if(run)el+=(n-last)/1000;last=n;
   while(el>=REST+WORK){el-=REST+WORK;bi++;due=true;if(bi>=blocks.length)return finish()}
   phase();const rest=el<REST,s=Math.ceil((rest?REST:REST+WORK)-el);
-  if(s!=secShown){secShown=s;$('clock').textContent=s;if(run&&s<=3){beep(rest?660:520);if(!calm.matches)$('clock').animate([{transform:'scale(1.07)'},{transform:'none'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'})}if(run&&!rest&&s==20)say('twintig','Nog twintig seconden.');
+  if(s!=secShown){secShown=s;$('clock').textContent=s;if(run&&s<=3){if(!B().e.flow)beep(rest?660:520);if(!calm.matches)$('clock').animate([{transform:'scale(1.07)'},{transform:'none'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'})}if(run&&!rest&&s==20)say('twintig','Nog twintig seconden.');
     $('left').textContent=`Nog ${mm(Math.ceil((blocks.length-bi)*(REST+WORK)-el))} van deze set`}
   document.querySelectorAll('#blocks b').forEach((x,i)=>x.style.transform=`scaleX(${i<bi?1:i>bi?0:Math.max(0,(el-REST)/WORK)})`)}
 setInterval(tick,100);
@@ -619,7 +690,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run)lock(
 let ro;addEventListener('resize',()=>{clearTimeout(ro);ro=setTimeout(()=>{if($('home').hidden)return;setHero();drawCards();tip=scene($('tipPic'),byId.buiszak);if($('dlg').open&&$('end').hidden)stage()},120)});
 let f0=performance.now();
 function frame(n){const dt=Math.max(0,Math.min(.1,(n-f0)/1000));f0=n;
-  if($('dlg').open){if($('end').hidden&&pdraw){pdraw(Math.max(0,el<REST?0:el-REST))}}
+  if($('dlg').open){if($('end').hidden&&pdraw){pdraw(B().e.flow?el:Math.max(0,el-REST))}}
   else if(!$('home').hidden){heroT+=dt;const e=set[heroI%8],cyc=(e.s||2)*e.f.length;if(heroT>Math.max(cyc,Math.ceil(6/cyc)*cyc)){heroI++;heroT=0;setHero();enter($('heroScene').querySelector('.b'),{y:0,ms:300})}
     if(scrollY<innerHeight)hero(heroT);cards.forEach(c=>c.on&&c.draw(n/1000));if(scrollY>400)tip(n/1000)}
   requestAnimationFrame(frame)}
