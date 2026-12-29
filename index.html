@@ -156,7 +156,7 @@ dialog[open]{opacity:1;transform:none;transition-duration:.28s}
   <div id="groups"></div>
 </section>
 </main>
-<footer><div class="in"><p>Adem door en beweeg rustig. Stop bij pijn. Ben je zwanger of heb je een blessure of rugklachten, overleg dan eerst met je huisarts of fysiotherapeut.</p></div></footer>
+<footer><div class="in"><p>Adem door en beweeg rustig. Stop bij pijn. Ben je zwanger of heb je een blessure of rugklachten, overleg dan eerst met je huisarts of fysiotherapeut.</p><p style="margin-top:10px;font-size:15px">Stem gemaakt met <a href="https://elevenlabs.io" style="color:inherit">elevenlabs.io</a>.</p></div></footer>
 
 <div class="toast off" id="toast"><span id="toastTxt" role="status"></span><button id="undo">Ongedaan maken</button></div>
 
@@ -559,7 +559,9 @@ function makeGong(ac){const sr=ac.sampleRate,n=Math.round(sr*4.5),buf=ac.createB
   let m=0;for(let i=0;i<n;i++){d[i]=Math.tanh(d[i]*.9)*Math.min(1,(n-i)/(sr*.4));m=Math.max(m,Math.abs(d[i]))}
   for(let i=0;i<n;i++)d[i]*=.98/m;return buf}
 function play(buf){const s=ac.createBufferSource();s.buffer=buf;s.connect(out);s.start();return s}
-const gong=()=>{if(ac&&gongBuf)play(gongBuf);else beep(660,.8)};
+/* Volle slag, en zachter zodra de stem begint */
+const gong=()=>{if(!ac||!gongBuf)return beep(660,.8);const s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime;s.buffer=gongBuf;s.connect(g).connect(out);
+  if(voice){g.gain.setValueAtTime(1,t+.9);g.gain.linearRampToValueAtTime(.15,t+1.5)}s.start()};
 
 /* Stem: opgenomen Nederlandse fragmenten uit stem/ (zie stem/maak-stem.mjs). Ontbreekt er een,
    dan een Nederlandse stem van het apparaat zelf, en nooit een stem in een andere taal. */
